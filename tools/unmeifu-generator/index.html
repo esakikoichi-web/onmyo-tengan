@@ -579,9 +579,15 @@ function isPillarLine(line){
    日付直後の「（N歳）」はタイトル・本文として扱わず読み飛ばす。
    「1995年：」「3月16日：」のように日付の直後に付く「：」も不要なので落とす */
 function stripAgeAnnotation(s){
-  let t=s, prev;
-  do{ prev=t; t=t.replace(/^[\s　:：]+/,'').replace(/^（\d+歳）/,''); }while(t!==prev);
-  return t.trim();
+  let t=s, prev, label='';
+  do{
+    prev=t;
+    t=t.replace(/^[\s　:：]+/,'');
+    const m=t.match(/^（\d+(?:[〜～~\-]\d+)?歳(?:\s*[\/／]\s*([^）]*))?）/);
+    if(m){ if(m[1]&&m[1].trim()) label='【'+m[1].trim()+'】'; t=t.slice(m[0].length); }
+  }while(t!==prev);
+  t=t.trim();
+  return label?label+t:t;
 }
 /* 行頭だけでなく、地の文（流し込みの文章）の途中に埋まった日付も拾えるよう、
    行全体を走査して日付らしき箇所をすべて探す。年を伴うフル日付は常に検索し、
@@ -611,13 +617,22 @@ function insideParen(str, idx){
   }
   return depth>0;
 }
+/* 文の途中にある「2000年代」「2018年頃から」「翌2015年にも」「12月4日（金曜）、」のような
+   年月日の言及で文をちぎってしまわないよう、行の先頭以外の日付は、直前が文の切れ目で、
+   直後が「：」「【」「（N歳）」「空白」のように見出しとして書かれている時だけ区切りとして使う */
+function isDateBoundary(str, idx, end){
+  if(idx===0) return true;
+  if(!/[。！？!?\s　]/.test(str[idx-1])) return false;
+  const after=str.slice(end);
+  return after==='' || /^(?:[：:【\s　]|（\d+(?:[〜～~\-]\d+)?歳)/.test(after);
+}
 function findFirstDate(str, fromIndex, curY){
   let best=null;
   const consider=(re,build,isCtx)=>{
     re.lastIndex=fromIndex;
     let m;
     while((m=re.exec(str))){
-      if(insideParen(str,m.index)) continue;
+      if(insideParen(str,m.index) || !isDateBoundary(str,m.index,re.lastIndex)) continue;
       const info=build(m);
       const cand={index:m.index,end:re.lastIndex,y:isCtx?curY:info.y,m:info.m,d:info.d};
       if(best===null || cand.index<best.index || (cand.index===best.index && cand.end>best.end)) best=cand;
