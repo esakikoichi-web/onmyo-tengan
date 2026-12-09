@@ -551,7 +551,7 @@ function extractDateFromText(text){
   if(m) return {y:+m[1],m:+m[2],d:+m[3],rest:m[4].trim()};
   m=t.match(/^(\d{4})年(\d{1,2})月[\s　:：\-]*(.*)$/);
   if(m) return {y:+m[1],m:+m[2],d:null,rest:m[3].trim()};
-  m=t.match(/^(\d{4})年代?(?:[〜～~\-](\d{4})年?代?)?[\s　:：\-]*(.*)$/);
+  m=t.match(/^(\d{4})年(?:代(?:前半|後半|中盤|初頭|初め|末)?)?(?:頃|ごろ)?(?:[〜～~\-](\d{4})年(?:代(?:前半|後半|中盤|初頭|初め|末)?)?(?:頃|ごろ)?)?[\s　:：\-]*(.*)$/);
   if(m) return {y:+m[1],m:null,d:null,rest:m[3].trim()};
   return null;
 }
@@ -583,7 +583,7 @@ function stripAgeAnnotation(s){
   do{
     prev=t;
     t=t.replace(/^[\s　:：]+/,'');
-    const m=t.match(/^（\d+(?:[〜～~\-]\d+)?(?:歳|代)(?:\s*[\/／]\s*([^）]*))?）/);
+    const m=t.match(/^（(?=[^）]*\d)[\d〜～~\-歳代前半後半中盤頃ごろ初頭末]*(?:\s*[\/／]\s*([^）]*))?）/);
     if(m){ if(m[1]&&m[1].trim()) label='【'+m[1].trim()+'】'; t=t.slice(m[0].length); }
   }while(t!==prev);
   t=t.trim();
@@ -597,7 +597,7 @@ const FULL_DATE_PATTERNS=[
   {re:/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/g, build:m=>({y:+m[1],m:+m[2],d:+m[3]})},
   {re:/(\d{4})年(\d{1,2})月(\d{1,2})日?/g, build:m=>({y:+m[1],m:+m[2],d:+m[3]})},
   {re:/(\d{4})年(\d{1,2})月/g, build:m=>({y:+m[1],m:+m[2],d:null})},
-  {re:/(\d{4})年代?(?:[〜～~\-]\d{4}年?代?)?/g, build:m=>({y:+m[1],m:null,d:null})},
+  {re:/(\d{4})年(?:代(?:前半|後半|中盤|初頭|初め|末)?)?(?:頃|ごろ)?(?:[〜～~\-]\d{4}年(?:代(?:前半|後半|中盤|初頭|初め|末)?)?(?:頃|ごろ)?)?/g, build:m=>({y:+m[1],m:null,d:null})},
 ];
 const CTX_DATE_PATTERNS=[
   {re:/(\d{1,2})月(\d{1,2})日/g, build:m=>({m:+m[1],d:+m[2]})},
