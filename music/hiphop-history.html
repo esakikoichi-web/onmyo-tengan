@@ -131,7 +131,7 @@ details.sl[open]>summary::before{content:"▾ "}
 .songs li{display:block;padding:0;border-top:1px solid var(--line)}
 .songs li:last-child{border-bottom:1px solid var(--line)}
 .songs li[hidden]{display:none}
-.song{display:grid;grid-template-columns:3.4em minmax(0,1fr) 48px;gap:10px;align-items:center;padding:10px 4px}
+.song{display:grid;grid-template-columns:3em minmax(0,1fr);gap:10px;align-items:center;padding:10px 4px}
 .sy{font-weight:700;color:var(--mute);align-self:start;padding-top:2px}
 .tl{color:var(--ink);text-decoration:none;display:block}
 .tl:hover .st{text-decoration:underline}
@@ -163,7 +163,11 @@ body.playing{padding-bottom:150px}
 body.playing .totop{bottom:160px}
 .songs li.now{background:color-mix(in srgb,var(--fire) 10%,transparent)}
 .songs li.now .yt{background:var(--ink)}
-.song{cursor:pointer}
+.ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.here,.go{font:inherit;font-size:13px;font-weight:700;height:36px;padding:0 11px;white-space:nowrap;border-radius:9px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;cursor:pointer}
+.here{background:var(--ink);color:var(--bg);border:0}.here svg{width:11px;height:11px;fill:currentColor}
+.go{background:#e62117;color:#fff;border:0}
+.songs li.now .here{background:var(--fire)}
 .ylink{font-size:12px;color:var(--mute);margin-left:6px}
 @media(min-width:721px){.pbar{grid-template-columns:240px minmax(0,1fr)}body.playing{padding-bottom:180px}}
 .player{padding:0 4px 12px}
@@ -183,7 +187,7 @@ body.playing .totop{bottom:160px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="nat"/><path id="bor"/></defs></svg>
 <div class="band hero" id="top"><div class="wrap">
   <h1>ヒップホップ流行史<br>1979–2024</h1>
-  <p class="sub">曲を押すとこのページの下で再生し、終わると次の曲へ進みます（YouTube が止めている曲は30秒試聴）。順位は Billboard（アメリカの公式チャート）。</p>
+  <p class="sub">曲ごとに「ここで聴く」か「YouTubeで開く」を選べます（YouTube が止めている曲は、ここでは30秒試聴）。順位は Billboard（アメリカの公式チャート）。</p>
   <div class="map" id="m-flow"></div>
   <p class="sum2">流れは <b>震（東）→ 兌（西）→ 巽（東南）→ 離（南）→ 八方に散る → 震と兌の口げんか</b>。</p>
   <div class="tools"><input type="search" id="q" placeholder="アーティスト名・曲名・年で探す" aria-label="検索"><label><input type="checkbox" id="n1"> 1位の曲だけ</label><button type="button" id="openall">全部ひらく</button><button type="button" id="closeall">全部たたむ</button><span class="cnt" id="cnt"></span></div>
@@ -205,7 +209,7 @@ body.playing .totop{bottom:160px}
 <p><b>数字の出どころ</b>：曲は Billboard Hot 100（シングル）、アルバムは Billboard 200 の公式チャート履歴。「通算◯週」は1位だった週の合計で、連続とは限りません。「年間1位」は Billboard 年間チャート。「Hot 100 圏外」はその曲が Hot 100 に入っていないもの。</p>
 <p>音楽の事実はすべて【易ではない参考】。「卦で読むと」だけが易の読みです。</p>
 </footer></div></div>
-<div class="pbar" id="pbar" hidden><div class="pv"><div id="ytp"></div><div id="art" hidden><img id="artimg" alt=""><span class="pl" id="artlbl">30秒試聴</span></div></div><audio id="aud" preload="none" playsinline></audio><div class="pi"><span class="pt" id="pt"></span><span class="pa" id="pa"></span><span class="pmsg" id="pmsg"></span><div class="pc"><button type="button" id="prev" aria-label="前の曲">⏮</button><button type="button" id="next" aria-label="次の曲">⏭</button><label><input type="checkbox" id="auto" checked> 連続再生</label><a id="py" href="#" target="_blank" rel="noopener">YouTube↗</a><button type="button" id="pclose" aria-label="閉じる">×</button></div></div></div>
+<div class="pbar" id="pbar" hidden><div class="pv"><div id="ytp"></div><div id="art" hidden><img id="artimg" alt=""><span class="pl" id="artlbl">30秒試聴</span></div></div><audio id="aud" preload="none" playsinline></audio><div class="pi"><span class="pt" id="pt"></span><span class="pa" id="pa"></span><span class="pmsg" id="pmsg"></span><div class="pc"><a id="py" href="#" target="_blank" rel="noopener">YouTube↗</a><button type="button" id="pclose" aria-label="閉じる">×</button></div></div></div>
 <button class="totop" id="totop" type="button" aria-label="トップへ戻る">↑</button>
 <script>
 {
@@ -307,8 +311,8 @@ const yurl=v=>'https://www.youtube.com/watch?v='+v;
 const row=(s,i,j)=>{const q=(s.a+' '+s.t+' '+s.y+' '+(s.rep||'')).toLowerCase();
  const body=`<span class="sa">${esc(s.a)}</span><span class="st">${s.alb?'『'+esc(s.t)+'』':'「'+esc(s.t)+'」'}</span>${s.rep?`<span class="rep">代表曲「${esc(s.rep)}」</span>`:''}`;
  const meta=`${s.s?`<span class="bb${/ 1位/.test(s.s)?' n1':''}">${esc(s.s)}</span>`:''}${s.n?`<span class="sn">${esc(s.n)}</span>`:''}`;
- if(!s.a)return `<li data-q="${esc(q)}" data-n1="0"><div class="song"><span class="sy">${s.y}</span><span><span class="st">${esc(s.t)}</span>${meta}</span><span></span></div></li>`;
- return `<li data-q="${esc(q)}" data-n1="${/ 1位/.test(s.s)?1:0}" data-v="${s.v}" data-e="${s.e}" data-t="${esc(s.t)}" data-a="${esc(s.a)}" data-r="${esc(s.rep||s.t)}"><div class="song"><span class="sy">${s.y}</span><span><span class="tl">${body}</span>${meta}<a class="ylink" href="${yurl(s.v)}" target="_blank" rel="noopener">YouTubeで開く↗</a></span><button class="yt" type="button" aria-label="${esc(s.t)} を再生">${play}</button></div></li>`};
+ if(!s.a)return `<li data-q="${esc(q)}" data-n1="0"><div class="song"><span class="sy">${s.y}</span><span><span class="st">${esc(s.t)}</span>${meta}</span></div></li>`;
+ return `<li data-q="${esc(q)}" data-n1="${/ 1位/.test(s.s)?1:0}" data-v="${s.v}" data-e="${s.e}" data-t="${esc(s.t)}" data-a="${esc(s.a)}" data-r="${esc(s.rep||s.t)}"><div class="song"><span class="sy">${s.y}</span><span><span class="tl">${body}</span>${meta}<span class="ch"><button class="here" type="button">${play}ここで聴く</button><a class="go" href="${yurl(s.v)}" target="_blank" rel="noopener">YouTubeで開く↗</a></span></span></div></li>`};
 document.getElementById('eras').innerHTML=ERA.map((e,i)=>`<section class="band era" id="e${i}" data-i="${i}"><div class="wrap">
 <div class="eh"><div><div class="yr">${e.y}</div><div class="et">${esc(e.t)}</div><div class="bd">${e.k.map(k=>`<span style="${bs(k)}">${k}</span>`).join('')}</div>
 <p class="sound"><b>どんな音：</b>${esc(e.s)}</p></div><div class="mm">${mapSVG(e.k,'e'+i)}</div></div>
@@ -316,7 +320,7 @@ document.getElementById('eras').innerHTML=ERA.map((e,i)=>`<section class="band e
 <p class="why"><b>なぜ流行った：</b>${esc(e.w)}</p>
 <p class="kr" style="--c:${gw[e.k[0]]}"><b>卦で読むと：</b>${esc(e.r)}</p></div></section>`).join('')+'<p class="band empty" id="empty" hidden>見つかりませんでした。</p>';
 /* bottom player with auto-next */
-const bar=document.getElementById('pbar'),pt=document.getElementById('pt'),pa=document.getElementById('pa'),py=document.getElementById('py'),pmsg=document.getElementById('pmsg'),auto=document.getElementById('auto');
+const bar=document.getElementById('pbar'),pt=document.getElementById('pt'),pa=document.getElementById('pa'),py=document.getElementById('py'),pmsg=document.getElementById('pmsg');
 let cur=null,YP=null,apiReady=false,pending=null;
 const list=()=>[...document.querySelectorAll('.songs li[data-v]')].filter(li=>!li.hidden&&!li.closest('.era').hidden);
 window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(pending){const v=pending;pending=null;load(v)}};
@@ -326,7 +330,7 @@ const load=v=>{if(!apiReady||!window.YT||!YT.Player){if(window.YT&&YT.Player){ap
  if(YP&&YP.loadVideoById){YP.loadVideoById(v);return}
  YP=new YT.Player('ytp',{videoId:v,playerVars:{autoplay:1,playsinline:1,rel:0},events:{
   onReady:e=>e.target.playVideo(),
-  onStateChange:e=>{if(e.data===0&&auto.checked)step(1)},
+  
   onError:()=>{if(cur)preview(cur,'YouTube がここでの再生を止めているので、30秒の試聴に切り替えます。')}}})};
 const aud=document.getElementById('aud'),art=document.getElementById('art'),artimg=document.getElementById('artimg'),artlbl=document.getElementById('artlbl');
 const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
@@ -353,11 +357,9 @@ const playLi=li=>{if(!li)return;cur&&cur.classList.remove('now');cur=li;li.class
  aud.pause();
  if(li.dataset.e==='1'){art.hidden=true;document.getElementById('ytp').hidden=false;load(li.dataset.v)}
  else{aud.src=SILENT;aud.play().catch(()=>{});preview(li,'この曲は YouTube がほかのサイトでの再生を止めているので、30秒の試聴を流します。全部聴くなら YouTube↗。')}};
-aud.addEventListener('ended',()=>{if(aud.src.startsWith('data:'))return;if(auto.checked)step(1)});
+
 const step=k=>{const L=list();const i=L.indexOf(cur);const n=L[i+k];if(n){playLi(n);n.scrollIntoView({block:'nearest',behavior:'smooth'})}};
-document.getElementById('eras').addEventListener('click',ev=>{if(ev.target.closest('a'))return;const li=ev.target.closest('.songs li[data-v]');if(li)playLi(li)});
-document.getElementById('prev').addEventListener('click',()=>step(-1));
-document.getElementById('next').addEventListener('click',()=>step(1));
+document.getElementById('eras').addEventListener('click',ev=>{const b=ev.target.closest('.here');if(!b)return;const li=b.closest('li');if(li)playLi(li)});
 document.getElementById('pclose').addEventListener('click',()=>{aud.pause();if(YP&&YP.stopVideo)YP.stopVideo();else{const f=document.getElementById('ytp');if(f&&f.tagName==='IFRAME')f.src='about:blank'}bar.hidden=true;document.body.classList.remove('playing');cur&&cur.classList.remove('now');cur=null});
 /* search and filter */
 const qi=document.getElementById('q'),n1=document.getElementById('n1'),cnt=document.getElementById('cnt');
