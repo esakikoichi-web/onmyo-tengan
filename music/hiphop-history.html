@@ -143,6 +143,25 @@ details.sl[open]>summary::before{content:"▾ "}
 .yt{width:44px;height:32px;border-radius:9px;background:#e62117;display:grid;place-items:center;border:0;cursor:pointer;padding:0}
 .yt svg{width:14px;height:14px;fill:#fff}
 .yt[aria-expanded=true]{background:var(--ink)}
+.pbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--bg);border-top:2px solid var(--ink);box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:8px max(12px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,176px) minmax(0,1fr);gap:10px;align-items:center}
+.pbar[hidden]{display:none}
+.pv{position:relative;padding-top:56.25%;background:#000;border-radius:8px;overflow:hidden}
+.pv iframe,.pv>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pi{min-width:0}
+.pt{display:block;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc{display:flex;gap:6px;margin-top:6px;align-items:center;flex-wrap:wrap}
+.pc button{font:inherit;font-size:14px;font-weight:700;min-width:40px;height:34px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pc label{font-size:13px;display:inline-flex;gap:4px;align-items:center}
+.pc a{font-size:13px;color:var(--mute)}
+.pmsg{font-size:12px;color:var(--fire);display:block}
+body.playing{padding-bottom:150px}
+body.playing .totop{bottom:160px}
+.songs li.now{background:color-mix(in srgb,var(--fire) 10%,transparent)}
+.songs li.now .yt{background:var(--ink)}
+.song{cursor:pointer}
+.ylink{font-size:12px;color:var(--mute);margin-left:6px}
+@media(min-width:721px){.pbar{grid-template-columns:240px minmax(0,1fr)}body.playing{padding-bottom:180px}}
 .player{padding:0 4px 12px}
 .player .fr{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -160,7 +179,7 @@ details.sl[open]>summary::before{content:"▾ "}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="nat"/><path id="bor"/></defs></svg>
 <div class="band hero" id="top"><div class="wrap">
   <h1>ヒップホップ流行史<br>1979–2024</h1>
-  <p class="sub">曲名を押すと YouTube、赤い▶はこのページで再生。順位は Billboard（アメリカの公式チャート）。</p>
+  <p class="sub">曲を押すとこのページの下で再生し、終わると次の曲へ進みます。順位は Billboard（アメリカの公式チャート）。</p>
   <div class="map" id="m-flow"></div>
   <p class="sum2">流れは <b>震（東）→ 兌（西）→ 巽（東南）→ 離（南）→ 八方に散る → 震と兌の口げんか</b>。</p>
   <div class="tools"><input type="search" id="q" placeholder="アーティスト名・曲名・年で探す" aria-label="検索"><label><input type="checkbox" id="n1"> 1位の曲だけ</label><button type="button" id="openall">全部ひらく</button><button type="button" id="closeall">全部たたむ</button><span class="cnt" id="cnt"></span></div>
@@ -182,6 +201,7 @@ details.sl[open]>summary::before{content:"▾ "}
 <p><b>数字の出どころ</b>：曲は Billboard Hot 100（シングル）、アルバムは Billboard 200 の公式チャート履歴。「通算◯週」は1位だった週の合計で、連続とは限りません。「年間1位」は Billboard 年間チャート。「Hot 100 圏外」はその曲が Hot 100 に入っていないもの。</p>
 <p>音楽の事実はすべて【易ではない参考】。「卦で読むと」だけが易の読みです。</p>
 </footer></div></div>
+<div class="pbar" id="pbar" hidden><div class="pv"><div id="ytp"></div></div><div class="pi"><span class="pt" id="pt"></span><span class="pa" id="pa"></span><span class="pmsg" id="pmsg"></span><div class="pc"><button type="button" id="prev" aria-label="前の曲">⏮</button><button type="button" id="next" aria-label="次の曲">⏭</button><label><input type="checkbox" id="auto" checked> 連続再生</label><a id="py" href="#" target="_blank" rel="noopener">YouTube↗</a><button type="button" id="pclose" aria-label="閉じる">×</button></div></div></div>
 <button class="totop" id="totop" type="button" aria-label="トップへ戻る">↑</button>
 <script>
 {
@@ -284,18 +304,37 @@ const row=(s,i,j)=>{const q=(s.a+' '+s.t+' '+s.y+' '+(s.rep||'')).toLowerCase();
  const body=`<span class="sa">${esc(s.a)}</span><span class="st">${s.alb?'『'+esc(s.t)+'』':'「'+esc(s.t)+'」'}</span>${s.rep?`<span class="rep">代表曲「${esc(s.rep)}」</span>`:''}`;
  const meta=`${s.s?`<span class="bb${/ 1位/.test(s.s)?' n1':''}">${esc(s.s)}</span>`:''}${s.n?`<span class="sn">${esc(s.n)}</span>`:''}`;
  if(!s.a)return `<li data-q="${esc(q)}" data-n1="0"><div class="song"><span class="sy">${s.y}</span><span><span class="st">${esc(s.t)}</span>${meta}</span><span></span></div></li>`;
- return `<li data-q="${esc(q)}" data-n1="${/ 1位/.test(s.s)?1:0}"><div class="song"><span class="sy">${s.y}</span><span><a class="tl" href="${yurl(s.v)}" target="_blank" rel="noopener">${body}</a>${meta}</span><button class="yt" type="button" data-v="${s.v}" aria-expanded="false" aria-label="${esc(s.t)} をこのページで再生">${play}</button></div><div class="player" hidden></div></li>`};
+ return `<li data-q="${esc(q)}" data-n1="${/ 1位/.test(s.s)?1:0}" data-v="${s.v}" data-t="${esc(s.t)}" data-a="${esc(s.a)}"><div class="song"><span class="sy">${s.y}</span><span><span class="tl">${body}</span>${meta}<a class="ylink" href="${yurl(s.v)}" target="_blank" rel="noopener">YouTubeで開く↗</a></span><button class="yt" type="button" aria-label="${esc(s.t)} を再生">${play}</button></div></li>`};
 document.getElementById('eras').innerHTML=ERA.map((e,i)=>`<section class="band era" id="e${i}" data-i="${i}"><div class="wrap">
 <div class="eh"><div><div class="yr">${e.y}</div><div class="et">${esc(e.t)}</div><div class="bd">${e.k.map(k=>`<span style="${bs(k)}">${k}</span>`).join('')}</div>
 <p class="sound"><b>どんな音：</b>${esc(e.s)}</p></div><div class="mm">${mapSVG(e.k,'e'+i)}</div></div>
 <details class="sl" open><summary>代表曲 <span class="c">${e.l.filter(s=>s.a).length}</span>曲</summary><ul class="songs">${e.l.map((s,j)=>row(s,i,j)).join('')}</ul></details>
 <p class="why"><b>なぜ流行った：</b>${esc(e.w)}</p>
 <p class="kr" style="--c:${gw[e.k[0]]}"><b>卦で読むと：</b>${esc(e.r)}</p></div></section>`).join('')+'<p class="band empty" id="empty" hidden>見つかりませんでした。</p>';
-/* in-page player */
-document.getElementById('eras').addEventListener('click',ev=>{const b=ev.target.closest('.yt');if(!b)return;const p=b.closest('li').querySelector('.player');const open=b.getAttribute('aria-expanded')==='true';
- if(open){p.innerHTML='';p.hidden=true;b.setAttribute('aria-expanded','false');return}
- document.querySelectorAll('.yt[aria-expanded=true]').forEach(x=>{x.setAttribute('aria-expanded','false');const pp=x.closest('li').querySelector('.player');pp.innerHTML='';pp.hidden=true});
- p.innerHTML=`<div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&playsinline=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><a href="${yurl(b.dataset.v)}" target="_blank" rel="noopener">再生できないときは YouTube で開く</a>`;p.hidden=false;b.setAttribute('aria-expanded','true')});
+/* bottom player with auto-next */
+const bar=document.getElementById('pbar'),pt=document.getElementById('pt'),pa=document.getElementById('pa'),py=document.getElementById('py'),pmsg=document.getElementById('pmsg'),auto=document.getElementById('auto');
+let cur=null,YP=null,apiReady=false,pending=null;
+const list=()=>[...document.querySelectorAll('.songs li[data-v]')].filter(li=>!li.hidden&&!li.closest('.era').hidden);
+window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(pending){const v=pending;pending=null;load(v)}};
+(()=>{const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.onerror=()=>{apiReady=false};document.head.appendChild(t)})();
+const fallback=v=>{document.getElementById('ytp').outerHTML=`<iframe id="ytp" src="https://www.youtube.com/embed/${v}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube"></iframe>`};
+const load=v=>{if(!apiReady||!window.YT||!YT.Player){if(window.YT&&YT.Player){apiReady=true}else{fallback(v);return}}
+ if(YP&&YP.loadVideoById){YP.loadVideoById(v);return}
+ YP=new YT.Player('ytp',{videoId:v,playerVars:{autoplay:1,playsinline:1,rel:0},events:{
+  onReady:e=>e.target.playVideo(),
+  onStateChange:e=>{if(e.data===0&&auto.checked)step(1)},
+  onError:()=>{pmsg.textContent='この曲はここでは再生できません。⏭で次へ、または YouTube↗ で開いてください。'}}})};
+const playLi=li=>{if(!li)return;cur&&cur.classList.remove('now');cur=li;li.classList.add('now');
+ pt.textContent='「'+li.dataset.t+'」';pa.textContent=li.dataset.a;py.href=yurl(li.dataset.v);pmsg.textContent='';
+ bar.hidden=false;document.body.classList.add('playing');
+ const d=li.closest('details');if(d&&!d.open)d.open=true;
+ if(!apiReady&&!(window.YT&&YT.Player)&&!document.querySelector('#ytp')){}
+ load(li.dataset.v)};
+const step=k=>{const L=list();const i=L.indexOf(cur);const n=L[i+k];if(n){playLi(n);n.scrollIntoView({block:'nearest',behavior:'smooth'})}};
+document.getElementById('eras').addEventListener('click',ev=>{if(ev.target.closest('a'))return;const li=ev.target.closest('.songs li[data-v]');if(li)playLi(li)});
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+document.getElementById('pclose').addEventListener('click',()=>{if(YP&&YP.stopVideo)YP.stopVideo();else{const f=document.getElementById('ytp');if(f&&f.tagName==='IFRAME')f.src='about:blank'}bar.hidden=true;document.body.classList.remove('playing');cur&&cur.classList.remove('now');cur=null});
 /* search and filter */
 const qi=document.getElementById('q'),n1=document.getElementById('n1'),cnt=document.getElementById('cnt');
 const filt=()=>{const q=qi.value.trim().toLowerCase(),only=n1.checked;let tot=0;
