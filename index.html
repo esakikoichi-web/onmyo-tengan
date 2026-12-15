@@ -3354,7 +3354,7 @@ function dyCal_show(gid){
   return '<div class="rp-dy-cell'+(isCur?' cur':'')+(isBig?' big':'')+'" style="cursor:pointer;'+(isCur?'box-shadow:0 0 0 2px '+thH+';':'')+'" onclick="dyCal_desc(\''+gid+'\','+y.year+')">'
    +'<div class="rp-dy-year"><span>'+y.year+'年 · '+y.age+'歳</span></div>'
    +(isCur?'<div style="text-align:center;margin:-4px 0 6px;"><span class="rp-dy-cur-tag">今年</span></div>':'')
-   +'<div class="rp-dy-pills"><div class="rp-dy-pi"><div class="rp-dy-pi-lbl">大 運</div><div class="rp-dy-kanji">'+y.daun+'</div></div>'
+   +'<div class="rp-dy-pills"><div class="rp-dy-pi"><div class="rp-dy-pi-lbl">大 運</div><div class="rp-dy-kanji">'+dLabel(y)+'</div></div>'
    +'<div class="rp-dy-x">×</div>'
    +'<div class="rp-dy-pi"><div class="rp-dy-pi-lbl">流 年</div><div class="rp-dy-kanji">'+y.ryunen+'</div></div></div>'
    +'<div class="rp-dy-juu">'+y.dJuushin+' · '+y.rJuushin+'</div></div>';
@@ -3399,7 +3399,7 @@ function dyCal_desc(gid,yr){
  var tip=document.getElementById(gid+'-dytip');
  var kwEl=document.getElementById(gid+'-dykw');
  if(panel) panel.style.display='block';
- if(head) head.innerHTML='<span style="color:var(--ink-3);font-size:13px;">'+y.daun+' × '+y.ryunen+'</span>　<span style="font-size:15px;font-weight:700;">'+y.dJuushin+' · '+y.rJuushin+'</span>';
+ if(head) head.innerHTML='<span style="color:var(--ink-3);font-size:13px;">'+dLabel(y)+' × '+y.ryunen+'</span>　<span style="font-size:15px;font-weight:700;">'+y.dJuushin+' · '+y.rJuushin+'</span>';
 
  var c=getDaunComment(y.dJuushin,y.rJuushin);
 
@@ -3428,6 +3428,7 @@ function switchDaunYear(selectedYear, chartId){
 
  // window[chartId]に±20年分をキャッシュ（毎回再計算）
  var _cyr = new Date().getFullYear();
+ refreshDaun(s);
  var _daun = s.daun;
  var _ds = s.dayPillar.stem;
  var _ext = [];
@@ -3443,7 +3444,7 @@ function switchDaunYear(selectedYear, chartId){
    var _dT=_tL.includes(_dS)||_tL.includes(_dB), _rT=_tL.includes(_rv.stem)||_tL.includes(_rv.branch);
    var _ni=getDaunKanshiIdx(_daun.monthKanshiIdx,_daun.dir,Math.floor((_a+1)/_daun.cycle));
    _ext.push({year:_yr,age:_yr-s.y,
-    daun:_dS+_dB,daunStem:_dS,daunBranch:_dB,
+    daun10:daun10Of(_daun,_a),daun:_dS+_dB,daunStem:_dS,daunBranch:_dB,
     ryunen:_rv.stem+_rv.branch,ryunenStem:_rv.stem,ryunenBranch:_rv.branch,
     dJuushin:_dJ,rJuushin:_rJ,
     dVal:_dT?60:getJuushinVal(_mJ,_dJ),rVal:_rT?60:getJuushinVal(_mJ,_rJ),
@@ -3513,7 +3514,7 @@ function switchDaunYear(selectedYear, chartId){
   var dyTip  = document.getElementById(chartId+'-dytip');
   if(!descPanel || !dyHead) return;
   descPanel.style.display = 'block';
-  dyHead.innerHTML = '<span style="color:var(--ink-3);font-size:13px;font-weight:400;">'+y.daun+' × '+y.ryunen+'</span>　<span style="color:#1A1610;font-size:14px;font-weight:700;">'+y.dJuushin+' · '+y.rJuushin+'</span>';
+  dyHead.innerHTML = '<span style="color:var(--ink-3);font-size:13px;font-weight:400;">'+dLabel(y)+' × '+y.ryunen+'</span>　<span style="color:#1A1610;font-size:14px;font-weight:700;">'+y.dJuushin+' · '+y.rJuushin+'</span>';
   // キーワード
   var DAUN_KEYWORDS = {
    '比肩':'自立・独立・個性','劫財':'競争・突破・勝負','敗財':'自由・直感・型破り',
@@ -3559,7 +3560,7 @@ function switchDaunYear(selectedYear, chartId){
   if(isCur) cell.style.boxShadow = '0 0 0 2px '+th.highlight+', 0 0 14px rgba(184,150,62,0.35)';
   cell.innerHTML =
    '<div class="rp-dy-year"><span>'+y.year+'年 · '+y.age+'歳</span></div>'
-   +'<div class="rp-dy-pills"><div class="rp-dy-pi"><div class="rp-dy-pi-lbl">大 運</div><div class="rp-dy-kanji">'+y.daun+'</div></div>'
+   +'<div class="rp-dy-pills"><div class="rp-dy-pi"><div class="rp-dy-pi-lbl">大 運</div><div class="rp-dy-kanji">'+dLabel(y)+'</div></div>'
    +'<div class="rp-dy-x">×</div>'
    +'<div class="rp-dy-pi"><div class="rp-dy-pi-lbl">流 年</div><div class="rp-dy-kanji">'+y.ryunen+'</div></div></div>'
    +'<div class="rp-dy-juu">'+y.dJuushin+' · '+y.rJuushin+'</div>';
@@ -3618,7 +3619,7 @@ function showDaunDetail(el){
  // ヘッダー：流年を主役に
  h += '<div style="margin-bottom:10px;">';
  h += '<div style="font-size:14px;font-weight:900;color:#ffffff;letter-spacing:1px;margin-bottom:3px;">流年　'+y.ryunen+'　<span style="font-size:12px;opacity:0.8;">（'+y.rJuushin+'・'+y.age+'歳）</span></div>';
- h += '<div style="font-size:12px;color:rgba(255,255,255,0.55);letter-spacing:0.5px;">大運　'+y.daun+'　'+y.dJuushin+'　背景として作用</div>';
+ h += '<div style="font-size:12px;color:rgba(255,255,255,0.55);letter-spacing:0.5px;">大運　'+dLabel(y)+'　'+y.dJuushin+'　背景として作用</div>';
  if(y.isLastDaun) h += '<div style="margin-top:6px;display:inline-block;background:rgba(255,220,50,0.25);border:1px solid rgba(255,220,50,0.6);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:800;color:rgba(255,235,100,1);letter-spacing:1px;">⚡ 大運最終期 — 大運の効果が最も強く出る時期</div>';
  if(y.dTenpuku||y.rTenpuku) h += '<div style="margin-top:4px;display:inline-block;background:rgba(255,215,0,0.2);border:1px solid gold;border-radius:6px;padding:3px 10px;font-size:11px;font-weight:800;color:gold;letter-spacing:1px;">★ 人生が大きく動く年</div>';
  h += '</div>';
@@ -5707,9 +5708,11 @@ function getDaunDirection(gender, yearStemIdx){
 function getDaunStart(direction, y, m, d){
  let days;
  if(direction === 1){
-
- const nextMonth = m === 12 ? 1 : m + 1;
- const nextYear = m === 12 ? y + 1 : y;
+ // 順行：生まれた後の最初の節まで数える（当月の節より前に生まれたら当月の節）
+ const thisSekki = getSekki(y, m);
+ let nextYear, nextMonth;
+ if(d < thisSekki){ nextYear = y; nextMonth = m; }
+ else { nextMonth = m === 12 ? 1 : m + 1; nextYear = m === 12 ? y + 1 : y; }
  const sekkiDay = getSekki(nextYear, nextMonth);
  let target = daysSince1900(nextYear, nextMonth, sekkiDay);
  let birth = daysSince1900(y, m, d);
@@ -5729,11 +5732,32 @@ function getDaunStart(direction, y, m, d){
  days = birth - prevSekkiDate;
  }
 
- return Math.ceil(days / 3);
+ return Math.round(days / 3); // 3日＝1年。端数1日は切り捨て、2日は切り上げ
 }
 
 function getDaunCycle(start){
- return start <= 2 ? 10 : start;
+ // 1年運（0含む）は10年運と同じ。2年運は2年周期（10年周期も併記）。それ以外は起算年数＝周期
+ return start <= 1 ? 10 : start;
+}
+// 2年運の人だけ、10年周期の大運も出す
+function daun10Of(daun, age){
+ if(!daun || daun.start !== 2 || age < 0) return null;
+ const i = getDaunKanshiIdx(daun.monthKanshiIdx, daun.dir, Math.floor(age/10));
+ return STEMS[i%10] + BRANCHES[i%12];
+}
+function dLabel(y){
+ if(!y) return '';
+ return y.daun + (y.daun10 ? '<span style="font-size:.7em;opacity:.8;">（10年運 '+y.daun10+'）</span>' : '');
+}
+// 保存済みデータの大運を、生年月日から計算し直す
+function refreshDaun(s){
+ try{
+  if(!s || !s.y || !s.m || !s.d || !s.yearPillar || !s.monthPillar) return;
+  const g = (s.gender==='female'||s.gender==='女') ? 'female' : 'male';
+  const dir = getDaunDirection(g, s.yearPillar.stemIdx);
+  const st = getDaunStart(dir, s.y, s.m, s.d);
+  s.daun = {dir:dir, start:st, cycle:getDaunCycle(st), monthKanshiIdx:kanshiIndex(s.monthPillar.stemIdx, s.monthPillar.branchIdx)};
+ }catch(e){}
 }
 
 function getDaunKanshiIdx(monthPillarKanshiIdx, direction, daunNumber){
@@ -6841,7 +6865,7 @@ function renderCompareResult(persons){
    html += tenpuku;
    html += '<div style="font-size:11px;color:'+subCol+';margin-bottom:2px;">'+y.year+'</div>';
    html += '<div style="font-size:11px;color:'+subCol+';">'+y.age+'歳</div>';
-   html += '<div style="font-size:14px;font-weight:900;color:'+textCol+';letter-spacing:1px;margin:3px 0;">'+y.daun+'</div>';
+   html += '<div style="font-size:14px;font-weight:900;color:'+textCol+';letter-spacing:1px;margin:3px 0;">'+dLabel(y)+'</div>';
    html += '<div style="font-size:10px;color:'+(isCur?'rgba(255,255,255,0.7)':colors[i])+';">'+y.dJuushin+'</div>';
    html += '<div style="font-size:12px;opacity:0.4;color:'+textCol+';">×</div>';
    html += '<div style="font-size:14px;font-weight:900;color:'+textCol+';letter-spacing:1px;margin:3px 0;">'+y.ryunen+'</div>';
@@ -7863,6 +7887,7 @@ function doLogin(){
  // ロード後に全スタッフのdaunYearsを±20年で再構築
  const _rebuildYear = new Date().getFullYear();
  state.staffList.forEach(function(_s){
+  refreshDaun(_s);
   if(!_s.daun || !_s.daun.cycle) return;
   const _ds2 = _s.dayPillar.stem;
   const _ext2 = [];
@@ -7884,7 +7909,7 @@ function doLogin(){
    const _nIdx2 = getDaunKanshiIdx(_s.daun.monthKanshiIdx, _s.daun.dir, Math.floor((_a2+1)/_s.daun.cycle));
    _ext2.push({
     year:_yr2, age:_yr2-_s.y,
-    daun:_dStem2+_dBranch2, daunStem:_dStem2, daunBranch:_dBranch2,
+    daun10:daun10Of(_s.daun,_a2), daun:_dStem2+_dBranch2, daunStem:_dStem2, daunBranch:_dBranch2,
     ryunen:_ry2.stem+_ry2.branch, ryunenStem:_ry2.stem, ryunenBranch:_ry2.branch,
     dJuushin:_dJ2, rJuushin:_rJ2, dVal:_dVal2, rVal:_rVal2,
     dTenpuku:_dT2, rTenpuku:_rT2,
@@ -7894,6 +7919,8 @@ function doLogin(){
    });
   }
   _s.daunYears = _ext2;
+  const _cur2 = _ext2.find(function(x){return x.year===_rebuildYear;});
+  if(_cur2){ _s.currentDaunData = _cur2; _s.currentDaun = _cur2.daun; }
  });
  const savedDepts = safeStorage.getItem('meiseki_depts_'+company);
  state.deptList = savedDepts ? JSON.parse(savedDepts) : [];
@@ -8995,6 +9022,7 @@ function viewReport(idx){
   }catch(e2){}
  }
  const _currentYear = new Date().getFullYear();
+ refreshDaun(s);
  const _daun = s.daun;
  const _ds = s.dayPillar.stem;
  if(_daun && _daun.cycle){
@@ -9019,7 +9047,7 @@ function viewReport(idx){
    const _nIdx = getDaunKanshiIdx(_daun.monthKanshiIdx,_daun.dir,_nDNum);
    return {
     year:_yr, age:_yr-s.y,
-    daun:_dStem+_dBranch, daunStem:_dStem, daunBranch:_dBranch,
+    daun10:daun10Of(_daun,_a), daun:_dStem+_dBranch, daunStem:_dStem, daunBranch:_dBranch,
     ryunen:_ry.stem+_ry.branch, ryunenStem:_ry.stem, ryunenBranch:_ry.branch,
     dJuushin:_dJ, rJuushin:_rJ, dVal:_dVal, rVal:_rVal,
     dTenpuku:_dT, rTenpuku:_rT,
@@ -9087,10 +9115,11 @@ function calcAndPreview(){
  const daunNum = Math.floor(age / daunCycle);
  const currentDaunIdx = getDaunKanshiIdx(monthKanshiIdx, daunDir, daunNum);
  const currentDaun = {stem:STEMS[currentDaunIdx%10], branch:BRANCHES[currentDaunIdx%12]};
+ const _cd10 = daun10Of({start:daunStart, dir:daunDir, monthKanshiIdx}, age);
  
  document.getElementById('daunsPreview').innerHTML = `
- <strong>大運起算：${daunStart}年ごと（${daunCycle}年周期）／ 方向：${daunDir===1?'順行':'逆行'}</strong><br>
- 現在の大運（${currentYear}年・${age}歳）：<strong>${currentDaun.stem}${currentDaun.branch}</strong>
+ <strong>大運起算：${daunStart}年運（${daunCycle}年周期${daunStart===2?'・10年周期も併記':''}）／ 方向：${daunDir===1?'順行':'逆行'}</strong><br>
+ 現在の大運（${currentYear}年・${age}歳）：<strong>${currentDaun.stem}${currentDaun.branch}</strong>${_cd10 ? '　／ 10年運：<strong>'+_cd10+'</strong>' : ''}
  `;
  
  document.getElementById('pillarPreview').classList.add('show');
@@ -9161,7 +9190,7 @@ function buildStaffData(name, y, m, d, h, min, gender, pillarsObj, daun, age, cu
  const nextYrDBranch = BRANCHES[nextYrIdx%12];
  const isLastDaun = (nextYrDStem !== dStem || nextYrDBranch !== dBranch);
 
- return {year:yr, age:yr-y, daun:dStem+dBranch, daunStem:dStem, daunBranch:dBranch,
+ return {year:yr, age:yr-y, daun10:daun10Of(daun,a), daun:dStem+dBranch, daunStem:dStem, daunBranch:dBranch,
  ryunen:ryunen.stem+ryunen.branch, ryunenStem:ryunen.stem, ryunenBranch:ryunen.branch,
  dJuushin, rJuushin, dVal, rVal, dTenpuku, rTenpuku,
  dJuunishi: getJuunishi(ds, dBranch),
@@ -10934,7 +10963,7 @@ function renderReportFromStaff(s){
  <div class="r-luck-card" style="background:${th.luckBg};border:1px solid ${th.luckBorder};text-align:center;">
  <div class="r-luck-year" style="color:${th.secondary}">${x.year}年 ${x.age}歳</div>
  <div class="r-luck-lbl">大運</div>
- <div class="r-luck-kan" style="color:${th.primary}">${x.daun}</div>
+ <div class="r-luck-kan" style="color:${th.primary}">${dLabel(x)}</div>
  <div class="r-luck-ryunen-lbl">流年</div>
  <div class="r-luck-ryunen" style="color:${th.secondary}">${x.ryunen}</div>
  </div>`;
@@ -10947,7 +10976,7 @@ function renderReportFromStaff(s){
  <div class="r-current-kanshi">
  <div class="r-current-group">
  <div class="r-current-group-lbl">大　運</div>
- <div class="r-current-group-val">${curYear.daun}</div>
+ <div class="r-current-group-val">${dLabel(curYear)}</div>
  </div>
  <div class="r-current-x">×</div>
  <div class="r-current-group">
@@ -26438,10 +26467,11 @@ ${(monthKanJuushin2==='敗財' && yearKanJuushin2==='敗財') ? `
   <div class="rp-body">
 
    <div class="rp-section" style="color:${th.secondary};">大運・流年カレンダー</div>
-   <p class="rp-score-note" style="margin-bottom:10px;">大運＝${s.daun && s.daun.cycle ? s.daun.cycle : 10}年ごとの中長期運気 ／ 流年＝1年ごとの運気 ／ ★＝人生が大きく動く年</p>
+   <p class="rp-score-note" style="margin-bottom:10px;">大運＝${s.daun && s.daun.cycle ? s.daun.cycle : 10}年ごとの中長期運気${s.daun && s.daun.start===2 ? '（2年運のため10年運も併記）' : ''} ／ 流年＝1年ごとの運気 ／ ★＝人生が大きく動く年</p>
 
    ${(()=>{
     // ±20年分を事前計算
+    refreshDaun(s);
     const _daun = s.daun;
     const _ds = ds;
     const _allYears = [];
@@ -26460,7 +26490,7 @@ ${(monthKanJuushin2==='敗財' && yearKanJuushin2==='敗財') ? `
       const _ni = getDaunKanshiIdx(_daun.monthKanshiIdx, _daun.dir, Math.floor((_a+1)/_daun.cycle));
       _allYears.push({
        year:_yr, age:_yr-s.y,
-       daun:_dS+_dB, daunStem:_dS, daunBranch:_dB,
+       daun10:daun10Of(_daun,_a), daun:_dS+_dB, daunStem:_dS, daunBranch:_dB,
        ryunen:_rv.stem+_rv.branch, ryunenStem:_rv.stem, ryunenBranch:_rv.branch,
        dJuushin:_dJ, rJuushin:_rJ,
        dJuunishi:getJuunishi(ds,_dB), rJuunishi:getJuunishi(ds,_rv.branch),
@@ -26807,6 +26837,7 @@ ${(monthKanJuushin2==='敗財' && yearKanJuushin2==='敗財') ? `
   (function(){
    const _s = s;
    const _ds = ds;
+   refreshDaun(_s);
    const _daun = _s.daun;
    const _birthYear = _s.y;
    const _curY = new Date().getFullYear();
@@ -26832,7 +26863,7 @@ ${(monthKanJuushin2==='敗財' && yearKanJuushin2==='敗財') ? `
      const _nDS = STEMS[_nIdx%10]; const _nDB = BRANCHES[_nIdx%12];
      _ext.push({
       year:_yr, age:_yr-_birthYear,
-      daun:_dStem+_dBranch, daunStem:_dStem, daunBranch:_dBranch,
+      daun10:daun10Of(_daun,_a), daun:_dStem+_dBranch, daunStem:_dStem, daunBranch:_dBranch,
       ryunen:_ry.stem+_ry.branch, ryunenStem:_ry.stem, ryunenBranch:_ry.branch,
       dJuushin:_dJ, rJuushin:_rJ, dVal:_dVal, rVal:_rVal,
       dTenpuku:_dT, rTenpuku:_rT,
@@ -27134,7 +27165,7 @@ function showChatbotScreen() {
         // daunYearsを±20年で再構築
         var _ry = new Date().getFullYear();
         state.staffList.forEach(function(_s){
-          if(!_s.daun||!_s.daun.cycle) return;
+          refreshDaun(_s); if(!_s.daun||!_s.daun.cycle) return;
           var _ds = _s.dayPillar.stem, _ext = [];
           for(var _yr=_ry-20;_yr<=_ry+20;_yr++){
             var _a=_yr-_s.y, _dn=Math.floor(_a/_s.daun.cycle);
@@ -27146,7 +27177,7 @@ function showChatbotScreen() {
             var _tL=(TENPUKU&&TENPUKU[_s.monthPillar.branch])||[];
             var _dT=_tL.includes(_dS)||_tL.includes(_dB),_rT=_tL.includes(_rv.stem)||_tL.includes(_rv.branch);
             var _ni=getDaunKanshiIdx(_s.daun.monthKanshiIdx,_s.daun.dir,Math.floor((_a+1)/_s.daun.cycle));
-            _ext.push({year:_yr,age:_yr-_s.y,daun:_dS+_dB,daunStem:_dS,daunBranch:_dB,
+            _ext.push({year:_yr,age:_yr-_s.y,daun10:daun10Of(_s.daun,_a),daun:_dS+_dB,daunStem:_dS,daunBranch:_dB,
               ryunen:_rv.stem+_rv.branch,ryunenStem:_rv.stem,ryunenBranch:_rv.branch,
               dJuushin:_dJ,rJuushin:_rJ,dVal:_dT?60:getJuushinVal(_mJ,_dJ),rVal:_rT?60:getJuushinVal(_mJ,_rJ),
               dTenpuku:_dT,rTenpuku:_rT,
@@ -28085,9 +28116,13 @@ function tenganCalcDaiun(yearStemIdx,monthStemIdx,monthBranchIdx,gender,birthY,b
   const kIdx=getDaunKanshiIdx(monthKanshiIdx,direction,i);
   const si=kIdx%10;
   const bi=kIdx%12;
-  const ageStart=startAge+(i-1)*cycle;
+  const ageStart=i*cycle; // 大運i は i×周期 歳から（1年運は10年運と同じく10歳から）
   const ageEnd=ageStart+cycle-1;
   arr.push({stem:STEMS[si],branch:BRANCHES[bi],ageStart,ageEnd,cycle});
+ }
+ if(startAge===2){ // 2年運は10年周期も併記
+  arr.alt10=[];
+  for(let i=1;i<=9;i++){const k=getDaunKanshiIdx(monthKanshiIdx,direction,i);arr.alt10.push({stem:STEMS[k%10],branch:BRANCHES[k%12],ageStart:i*10,ageEnd:i*10+9,cycle:10});}
  }
  return arr;
 }
@@ -28245,6 +28280,7 @@ function tenganGenerateReading({name,y,m,d,h,min,gender}){
   pillars:{year:yp,month:mp,day:dp,hour:hp},
   dayStem:dp.stem,
   bodyStrength:body,yoshin,daiun,currentDaiun:curDaiun,ryunen,thisYear,
+  currentDaiun10:(daiun.alt10?(daiun.alt10.find(dn=>age>=dn.ageStart&&age<=dn.ageEnd)||null):null),
   archetype:TENGAN_ARCHETYPE[dp.stem],
   bodyAdvice:TENGAN_BODY_ADVICE[body.label],
   yoshinGuide:TENGAN_YOSHIN[yoshin.primary],
@@ -28478,7 +28514,7 @@ function tenganBuildReport(d){
  <p class="rep-sec-subtitle">10年ごとに変わる、運気の大きな流れ。</p>
  <div class="rep-sec-rule"></div>
  <div class="rep-timeline">${tl.join('')}</div>
- <div class="rep-info-block"><div class="rep-info-block-title">現在の${d.currentDaiun.cycle||10}年（${d.currentDaiun.ageStart}-${d.currentDaiun.ageEnd}歳）</div><p class="rep-info-block-body">現在は <strong style="color:#8B2014;">${d.currentDaiun.stem}${d.currentDaiun.branch}</strong> の大運の中にいます。この${d.currentDaiun.cycle||10}年の風向きが意思決定の背景にある追い風／向かい風となります。</p></div>
+ <div class="rep-info-block"><div class="rep-info-block-title">現在の${d.currentDaiun.cycle||10}年（${d.currentDaiun.ageStart}-${d.currentDaiun.ageEnd}歳）</div><p class="rep-info-block-body">現在は <strong style="color:#8B2014;">${d.currentDaiun.stem}${d.currentDaiun.branch}</strong> の大運の中にいます。この${d.currentDaiun.cycle||10}年の風向きが意思決定の背景にある追い風／向かい風となります。${d.currentDaiun10?'<br>10年運では <strong style="color:#8B2014;">'+d.currentDaiun10.stem+d.currentDaiun10.branch+'</strong>（'+d.currentDaiun10.ageStart+'-'+d.currentDaiun10.ageEnd+'歳）です。':''}</p></div>
 </section>
 
 <section class="rep-section">
@@ -29452,7 +29488,7 @@ function tenganBuildReport17(d){
  <p class="rep-sec-subtitle">10年ごとに変わる、運気の大きな流れ。</p>
  <div class="rep-sec-rule"></div>
  <div class="rep-timeline">${tl.join('')}</div>
- <div class="rep-info-block"><div class="rep-info-block-title">現在の${d.currentDaiun.cycle||10}年（${d.currentDaiun.ageStart}-${d.currentDaiun.ageEnd}歳）</div><p class="rep-info-block-body">現在は <strong style="color:#8B2014;">${d.currentDaiun.stem}${d.currentDaiun.branch}</strong> の大運の中にいます。この${d.currentDaiun.cycle||10}年の風向きが意思決定の背景にある追い風／向かい風となります。</p></div>
+ <div class="rep-info-block"><div class="rep-info-block-title">現在の${d.currentDaiun.cycle||10}年（${d.currentDaiun.ageStart}-${d.currentDaiun.ageEnd}歳）</div><p class="rep-info-block-body">現在は <strong style="color:#8B2014;">${d.currentDaiun.stem}${d.currentDaiun.branch}</strong> の大運の中にいます。この${d.currentDaiun.cycle||10}年の風向きが意思決定の背景にある追い風／向かい風となります。${d.currentDaiun10?'<br>10年運では <strong style="color:#8B2014;">'+d.currentDaiun10.stem+d.currentDaiun10.branch+'</strong>（'+d.currentDaiun10.ageStart+'-'+d.currentDaiun10.ageEnd+'歳）です。':''}</p></div>
 </section>
 
 <section class="rep-section">
