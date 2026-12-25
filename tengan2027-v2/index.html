@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陰陽天眼2027｜生年月日だけで、あなたの2027年がわかる</title>
+<meta name="description" content="生年月日を入れるだけ。あなたのタイプと2027年の流れ、勝負の月がわかる無料診断。監修：青龍孔一">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ec;--card:#ffffff;--navy:#1f3a73;--navy2:#0b1530;--gold:#e2b04f;--gold2:#c9962f;--ink:#2a2f3c;--dim:#8a8577;--line:#eadfc7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Maru Gothic",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:20px 18px 50px;min-height:100vh}
+.scr{display:none;animation:fade .5s}
+.scr.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mincho{font-family:"Shippori Mincho",serif}
+.logo{text-align:center;font-size:12px;letter-spacing:.4em;color:var(--gold2);margin-top:10px}
+h1{text-align:center;font-family:"Shippori Mincho",serif;font-size:32px;font-weight:800;color:var(--navy);letter-spacing:.08em;margin:6px 0 4px}
+.lead{text-align:center;font-size:16px;line-height:1.9;margin-top:6px}
+.chara{display:block;margin:18px auto 0;width:150px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-top:18px;box-shadow:0 4px 16px rgba(31,58,115,.06)}
+label{display:block;font-size:13px;color:var(--dim);margin:12px 0 6px}
+.row{display:flex;gap:8px}
+input,select{font-family:inherit;font-size:16px;color:var(--ink);background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:12px 10px;width:100%}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--navy);border:0;border-radius:14px;padding:15px;margin-top:16px;cursor:pointer}
+.btn:disabled{opacity:.4}
+.btn.gold{background:linear-gradient(180deg,#f0c674,#e2b04f);color:#2a1f08}
+.btn.line{background:#06c755}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.note{font-size:12px;color:var(--dim);line-height:1.8;margin-top:10px;text-align:center}
+.by{text-align:center;font-size:12px;color:var(--dim);margin-top:6px}
+/* loading */
+.center{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.center .chara{animation:read 1.6s ease-in-out infinite;width:160px}
+@keyframes read{0%,100%{transform:scale(.96);opacity:.8}50%{transform:scale(1.04);opacity:1}}
+.center p{margin-top:18px;font-size:16px;color:var(--navy);letter-spacing:.1em}
+.dots span{animation:blink 1.2s infinite}.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
+/* letter */
+.dark{background:var(--navy2);color:#f6efe0}
+#s3 .center p.t{font-family:"Shippori Mincho",serif;font-size:21px;font-weight:700;color:#f6efe0;line-height:1.7}
+#s3 .center p.s{font-size:13px;color:#b9b2a2;margin-top:8px}
+.env{position:relative;width:270px;height:180px;margin-top:28px;background:#fffaf0;border-radius:8px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.env:before{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(to bottom right,transparent 49.5%,#e8dcc2 50%,transparent 50.5%),linear-gradient(to bottom left,transparent 49.5%,#e8dcc2 50%,transparent 50.5%);background-size:50% 70%;background-repeat:no-repeat;background-position:left top,right top}
+.seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:"Shippori Mincho",serif;font-size:22px;font-weight:800}
+.ring{position:absolute;left:50%;top:48%;width:76px;height:76px;transform:translate(-50%,-50%) rotate(-90deg)}
+.ring circle{fill:none;stroke:var(--gold);stroke-width:4;stroke-dasharray:226;stroke-dashoffset:226;transition:stroke-dashoffset .05s linear}
+.hold{font-size:12px;color:#b9b2a2;margin-top:12px}
+#letterOpen{display:none;max-width:340px}
+#letterOpen .lt{font-family:"Shippori Mincho",serif;font-size:19px;line-height:2.1;color:#f6efe0;text-align:left}
+#letterOpen .sg{text-align:right;color:var(--gold);font-family:"Shippori Mincho",serif;margin-top:16px}
+/* result */
+.sm{text-align:center;font-size:13px;color:var(--dim)}
+.type{text-align:center;font-family:"Shippori Mincho",serif;font-size:54px;font-weight:800;color:var(--navy);letter-spacing:.2em;margin:4px 0}
+.sub{text-align:center;font-size:16px}
+.ttl{font-size:14px;font-weight:700;color:var(--gold2);letter-spacing:.1em;margin-bottom:10px}
+ul.good{list-style:none;margin-top:6px}
+ul.good li{padding:8px 0 8px 26px;position:relative;font-size:15px;border-bottom:1px dashed var(--line)}
+ul.good li:before{content:"◎";position:absolute;left:0;color:var(--gold2)}
+.care{margin-top:10px;font-size:15px;padding-left:26px;position:relative}
+.care:before{content:"△";position:absolute;left:0;color:#c0645a}
+.key{text-align:center;font-family:"Shippori Mincho",serif;font-size:24px;font-weight:800;color:var(--navy);margin:4px 0 8px}
+.txt{font-size:15px;line-height:1.9}
+.stars{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:14px;font-size:15px}
+.stars b{color:var(--gold);letter-spacing:.15em;font-weight:500}
+.month{display:flex;align-items:center;gap:14px;margin-top:16px;background:#f6efdf;border-radius:14px;padding:14px}
+.month .v{font-family:"Shippori Mincho",serif;font-size:34px;font-weight:800;color:var(--navy);white-space:nowrap}
+.month .d{font-size:14px;line-height:1.7}
+.lock{margin-top:10px;font-size:13px;color:var(--dim);text-align:center}
+#shareImg{width:100%;border-radius:12px;margin-top:12px;display:none}
+.foot{text-align:center;font-size:11px;color:var(--dim);line-height:1.8;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+
+<!-- 1 はじめる -->
+<section class="scr on" id="s1">
+  <div class="logo">ONMYO TENGAN</div>
+  <h1>陰陽天眼2027</h1>
+  <p class="lead">生年月日だけで、<br>あなたの2027年がわかる。</p>
+  <img class="chara" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20300%22%20width%3D%22300%22%20height%3D%22300%22%3E%3Cpath%20d%3D%22M70%20250%20Q40%20250%2046%20228%20Q52%20210%2074%20216%20Q78%20196%20100%20200%20Q118%20186%20134%20204%20L134%20250Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M232%20250%20Q262%20250%20256%20228%20Q250%20210%20228%20216%20Q224%20196%20202%20200%20Q184%20186%20168%20204%20L168%20250Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M214%20210%20Q262%20214%20258%20172%20Q255%20152%20238%20160%22%20fill%3D%22none%22%20stroke%3D%22%231f3a73%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M236%20158%20l14%20-16%20l6%2020z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M112%2096%20Q100%2062%20116%2044%20Q124%2072%20134%2088Z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M188%2096%20Q200%2062%20184%2044%20Q176%2072%20166%2088Z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M66%20196%20C66%20118%20104%2084%20150%2084%20C196%2084%20234%20118%20234%20196%20C234%20240%20196%20254%20150%20254%20C104%20254%2066%20240%2066%20196Z%22%20fill%3D%22%231f3a73%22/%3E%3Cpath%20d%3D%22M150%2084%20C196%2084%20234%20118%20234%20196%20C234%20240%20196%20254%20150%20254Z%22%20fill%3D%22%23274a8f%22/%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%22218%22%20rx%3D%2250%22%20ry%3D%2227%22%20fill%3D%22%23f7efd9%22/%3E%3Cpath%20d%3D%22M136%20118%20Q150%20104%20164%20118%20Q150%20132%20136%20118Z%22%20fill%3D%22%23f2c46a%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22118%22%20r%3D%224.5%22%20fill%3D%22%231f3a73%22/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%22166%22%20r%3D%227.5%22%20fill%3D%22%23f7efd9%22/%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22166%22%20r%3D%227.5%22%20fill%3D%22%23f7efd9%22/%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%22164%22%20r%3D%222.6%22%20fill%3D%22%231f3a73%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22164%22%20r%3D%222.6%22%20fill%3D%22%231f3a73%22/%3E%3Cpath%20d%3D%22M142%20184%20Q150%20190%20158%20184%22%20fill%3D%22none%22%20stroke%3D%22%23f7efd9%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M104%20190%20C84%20188%2078%20204%2064%20198%22%20fill%3D%22none%22%20stroke%3D%22%23f2c46a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M196%20190%20C216%20188%20222%20204%20236%20198%22%20fill%3D%22none%22%20stroke%3D%22%23f2c46a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" alt="">
+  <div class="box">
+    <label>ニックネーム（なくても大丈夫）</label>
+    <input id="nick" maxlength="10" placeholder="例：こういち">
+    <label>生年月日</label>
+    <div class="row"><select id="yy"></select><select id="mm"></select><select id="dd"></select></div>
+    <button class="btn" id="go" disabled>無料でみる</button>
+    <p class="note">入れた生年月日は、このスマホの中だけで使います。どこにも送りません。</p>
+  </div>
+  <p class="by">監修：青龍孔一</p>
+</section>
+
+<!-- 2 待つ -->
+<section class="scr" id="s2">
+  <div class="center">
+    <img class="chara" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20300%22%20width%3D%22300%22%20height%3D%22300%22%3E%3Cpath%20d%3D%22M70%20250%20Q40%20250%2046%20228%20Q52%20210%2074%20216%20Q78%20196%20100%20200%20Q118%20186%20134%20204%20L134%20250Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M232%20250%20Q262%20250%20256%20228%20Q250%20210%20228%20216%20Q224%20196%20202%20200%20Q184%20186%20168%20204%20L168%20250Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M214%20210%20Q262%20214%20258%20172%20Q255%20152%20238%20160%22%20fill%3D%22none%22%20stroke%3D%22%231f3a73%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M236%20158%20l14%20-16%20l6%2020z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M112%2096%20Q100%2062%20116%2044%20Q124%2072%20134%2088Z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M188%2096%20Q200%2062%20184%2044%20Q176%2072%20166%2088Z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M66%20196%20C66%20118%20104%2084%20150%2084%20C196%2084%20234%20118%20234%20196%20C234%20240%20196%20254%20150%20254%20C104%20254%2066%20240%2066%20196Z%22%20fill%3D%22%231f3a73%22/%3E%3Cpath%20d%3D%22M150%2084%20C196%2084%20234%20118%20234%20196%20C234%20240%20196%20254%20150%20254Z%22%20fill%3D%22%23274a8f%22/%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%22218%22%20rx%3D%2250%22%20ry%3D%2227%22%20fill%3D%22%23f7efd9%22/%3E%3Cpath%20d%3D%22M136%20118%20Q150%20104%20164%20118%20Q150%20132%20136%20118Z%22%20fill%3D%22%23f2c46a%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22118%22%20r%3D%224.5%22%20fill%3D%22%231f3a73%22/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%22166%22%20r%3D%227.5%22%20fill%3D%22%23f7efd9%22/%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22166%22%20r%3D%227.5%22%20fill%3D%22%23f7efd9%22/%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%22164%22%20r%3D%222.6%22%20fill%3D%22%231f3a73%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22164%22%20r%3D%222.6%22%20fill%3D%22%231f3a73%22/%3E%3Cpath%20d%3D%22M142%20184%20Q150%20190%20158%20184%22%20fill%3D%22none%22%20stroke%3D%22%23f7efd9%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M104%20190%20C84%20188%2078%20204%2064%20198%22%20fill%3D%22none%22%20stroke%3D%22%23f2c46a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M196%20190%20C216%20188%20222%20204%20236%20198%22%20fill%3D%22none%22%20stroke%3D%22%23f2c46a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" alt="">
+    <p>あなたのことを読んでいます<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+  </div>
+</section>
+
+<!-- 3 手紙 -->
+<section class="scr" id="s3">
+  <div class="center">
+    <div id="letterClosed" style="display:flex;flex-direction:column;align-items:center">
+      <p class="t">あなた宛てに、<br>手紙が一通届いています</p>
+      <p class="s" id="toName"></p>
+      <div class="env" id="env"><div class="seal">天</div><svg class="ring" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" id="ringC"/></svg></div>
+      <p class="hold">長押しでひらく</p>
+    </div>
+    <div id="letterOpen">
+      <p class="lt" id="letterText"></p>
+      <p class="sg">青龍孔一</p>
+      <button class="btn gold" id="toResult" style="margin-top:28px">あなたのタイプを見る</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4 タイプと2027年 -->
+<section class="scr" id="s4">
+  <div class="box">
+    <div class="sm" id="rName"></div>
+    <div class="type" id="rType"></div>
+    <div class="sub" id="rSub"></div>
+    <ul class="good" id="rGood" style="margin-top:14px"></ul>
+    <div class="care" id="rCare"></div>
+  </div>
+  <div class="box">
+    <div class="ttl">2027年のあなた</div>
+    <div class="key" id="rKey"></div>
+    <p class="txt" id="rYear"></p>
+    <div class="stars" id="rStars"></div>
+    <div class="month"><div class="v" id="rMonth"></div><div class="d"><b>いちばんの勝負の月</b><br><span id="rMonthD"></span></div></div>
+    <p class="lock">ほかの11か月の流れは、LINEでお届けします</p>
+  </div>
+  <button class="btn" id="toShare">結果を画像にする</button>
+</section>
+
+<!-- 5 シェアと、その先 -->
+<section class="scr" id="s5">
+  <div class="box">
+    <div class="ttl">結果をシェアする</div>
+    <img id="shareImg" alt="診断結果の画像">
+    <button class="btn" id="saveBtn">画像を保存する</button>
+    <button class="btn ghost" id="xBtn">Xに投稿する</button>
+  </div>
+  <div class="box">
+    <div class="ttl">もっと知りたい人へ</div>
+    <p class="txt">12か月すべての流れと、毎月の「動くといい日」を、LINEで無料でお届けします。</p>
+    <a class="btn line" id="lineBtn" target="_blank">LINEで受け取る（無料）</a>
+  </div>
+  <div class="box">
+    <div class="ttl">大事な決断があるなら</div>
+    <p class="txt">転職、独立、契約、採用、お金の判断。迷っていることを、青龍孔一が易で直接みます。</p>
+    <a class="btn gold" id="kanteiBtn" target="_blank">青龍孔一に相談する</a>
+  </div>
+  <button class="btn ghost" id="again" style="margin-top:20px">別の生年月日でみる</button>
+  <div class="foot">陰陽天眼　監修：青龍孔一<br>東洋の占いにもとづく参考情報です。結果を保証するものではありません。</div>
+</section>
+
+</div>
+<script>
+const LINKS={line:"https://lin.ee/xozxBZk",kantei:"https://lin.ee/xozxBZk",site:""};
+const G="甲乙丙丁戊己庚辛壬癸",Z="子丑寅卯辰巳午未申酉戌亥";
+const TYPES={
+"甲":["大木","芯の強いリーダー",["芯がぶれない","長い目で考えられる","人の先頭に立てる"],"意地を張りやすい"],
+"乙":["草花","しなやかな粘り強さ",["人に合わせられる","粘り強い","場の空気が読める"],"本音をしまいこみがち"],
+"丙":["太陽","人を照らす主役",["明るさで人を集める","動き出しが早い","隠しごとをしない"],"熱くなりすぎる"],
+"丁":["灯火","心を温める情熱",["一人ひとりに寄り添える","集中力が高い","内に情熱を秘めている"],"気分の波が出やすい"],
+"戊":["山","頼られる安定感",["どっしり落ち着いている","人から頼られる","約束を守る"],"腰が重くなりがち"],
+"己":["田畑","人を育てる力",["人を育てられる","面倒見がいい","こつこつ続けられる"],"人の分まで抱え込みすぎる"],
+"庚":["鋼","筋を通す決断力",["決めるのが早い","筋を通す","困難に強い"],"言葉がきつくなりやすい"],
+"辛":["宝石","磨かれて光る感性",["本物を見抜く目がある","美意識が高い","細かいところまで丁寧"],"傷つきやすい"],
+"壬":["大海","器の大きな自由人",["器が大きい","発想が自由","行動の範囲が広い"],"まとまりがなくなりがち"],
+"癸":["雨露","静かに助ける知恵",["人の気持ちに敏感","知恵がある","陰で人を支えられる"],"心配しすぎて動けなくなる"]};
+const YEAR={
+"傷官":["才能があふれ出す年","言いたいこと、作りたいものを外に出すほど伸びる年です。ただ、言いすぎて目上の人とぶつからないように。",[4,3,3],"あなたの中に、まだ誰にも見せていない力があります。2027年は、それを外に出す年です。言葉にした分だけ、道が開けます。"],
+"食神":["楽しみながら実る年","好きなことが形になり、自然と人が集まる年です。楽しむほど運が回ります。",[4,4,5],"がんばりすぎなくて大丈夫。2027年は、あなたが楽しんでいることが、そのまま実りになる年です。"],
+"劫財":["仲間と競い合う年","人とのつながりで道が開ける年です。ただ、お金の出入りが荒くなるので、貸し借りは慎重に。",[3,2,4],"2027年、あなたのまわりに人が集まります。一緒に走る仲間を、大切に選んでください。"],
+"比肩":["自分の足で立つ年","独立や、自分のやり方を貫くのに向いた年です。意地を張りすぎないことだけ気をつけて。",[4,3,3],"誰かの答えを待たなくていい。2027年は、あなた自身の足で立つ年です。"],
+"正印":["学びが支えになる年","目上の人の引き立てや、学びが実る年です。急ぐより、力をためるほどあとで伸びます。",[3,3,4],"急がなくていい。2027年に学んだことは、必ずあとであなたを助けます。"],
+"偏印":["ひらめきが冴える年","新しい分野や、一人で深めることに向いた年です。思いつきを途中で投げ出さないこと。",[3,2,3],"ふと浮かんだ考えを、捨てないでください。2027年は、ひらめきがあなたを遠くへ連れていきます。"],
+"正官":["認められる年","昇進や信用が手に入りやすい年です。誠実に動くほど、評価が上がります。",[5,4,4],"これまでの誠実さが、2027年に形になります。あなたを見ている人は、ちゃんといます。"],
+"偏官":["試練が力になる年","プレッシャーは強めです。でも乗り越えれば、立場が一段上がる年です。無理のしすぎには注意。",[4,3,2],"2027年、壁にぶつかることがあるかもしれません。でもその壁は、あなたを一段上へ押し上げるためのものです。"],
+"正財":["積み上げが実る年","こつこつ続けてきたことが、お金になる年です。大きな賭けは避けるほど伸びます。",[4,5,4],"積み上げてきたものは、消えていません。2027年、それが実を結びはじめます。"],
+"偏財":["お金が大きく動く年","人脈や商売のチャンスが来る年です。出ていくお金も大きいので、見極めを大事に。",[4,4,4],"2027年、思いがけない話が舞い込みます。動くかどうかは、心が軽くなるほうを選んでください。"]};
+const MONTHS=[["1月","辛丑"],["2月","壬寅"],["3月","癸卯"],["4月","甲辰"],["5月","乙巳"],["6月","丙午"],["7月","丁未"],["8月","戊申"],["9月","己酉"],["10月","庚戌"],["11月","辛亥"],["12月","壬子"]];
+const GOODW={"正財":2,"正官":2,"正印":2,"食神":2,"偏財":1,"比肩":0,"偏印":0,"傷官":-1,"劫財":-1,"偏官":-1};
+const MDESC={"正財":"積み上げがお金に変わる月","正官":"認められ、話がまとまる月","正印":"助けと引き立てが来る月","食神":"楽しく動けて、実りがある月","偏財":"大きなお金の話が来る月","比肩":"自分の力で進める月","偏印":"ひらめきが冴える月","傷官":"言葉が強くなりやすい月","劫財":"お金の出入りが荒い月","偏官":"圧力が強まる月"};
+const CHONG=["子午","丑未","寅申","卯酉","辰戌","巳亥"],HE=["子丑","寅亥","卯戌","辰酉","巳申","午未"];
+const has=(L,a,b)=>L.some(p=>p==a+b||p==b+a);
+const el=i=>Math.floor(i/2);
+function tsuhen(day,o){const d=G.indexOf(day),x=G.indexOf(o),de=el(d),xe=el(x),same=(d%2)==(x%2);
+  if(de==xe)return same?"比肩":"劫財";if((de+1)%5==xe)return same?"食神":"傷官";if((de+2)%5==xe)return same?"偏財":"正財";if((xe+2)%5==de)return same?"偏官":"正官";return same?"偏印":"正印";}
+function dayPillar(y,m,d){const n=((Math.round((Date.UTC(y,m-1,d)-Date.UTC(2000,0,1))/864e5)+54)%60+60)%60;return G[n%10]+Z[n%12];}
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');
+  document.body.classList.toggle('dark',id=='s3');window.scrollTo(0,0)}
+
+// 入力
+const yy=$('yy'),mm=$('mm'),dd=$('dd'),go=$('go');
+yy.innerHTML='<option value="">年</option>'+Array.from({length:2026-1930+1},(_,i)=>`<option>${2026-i}</option>`).join('');
+mm.innerHTML='<option value="">月</option>'+Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('');
+function fillD(){const n=new Date(+yy.value||2000,+mm.value||1,0).getDate(),c=dd.value;dd.innerHTML='<option value="">日</option>'+Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');if(c&&+c<=n)dd.value=c;chk()}
+function chk(){go.disabled=!(yy.value&&mm.value&&dd.value)}
+yy.onchange=fillD;mm.onchange=fillD;dd.onchange=chk;fillD();
+
+let R;
+go.onclick=()=>{calc();show('s2');setTimeout(()=>show('s3'),2600)};
+function calc(){
+  const y=+yy.value,m=+mm.value,d=+dd.value,nick=$('nick').value.trim();
+  const dp=dayPillar(y,m,d),ds=dp[0],db=dp[1],T=TYPES[ds],th=tsuhen(ds,"丁"),Y=YEAR[th];
+  const sc=MONTHS.map(([n,p])=>{const t=tsuhen(ds,p[0]);let s=GOODW[t];if(has(CHONG,db,p[1]))s-=2;if(has(HE,db,p[1]))s+=1;return{n,t,s}});
+  const best=sc.reduce((a,b)=>b.s>a.s?b:a);
+  R={nick,T,Y,best,name:nick?nick+"さん":"あなた"};
+  $('toName').textContent=R.name+"へ";
+  $('letterText').innerHTML=(T[0]+"のような"+R.name+"へ。<br><br>")+Y[3].replace(/。(?=.)/g,"。<br>");
+  $('rName').textContent=R.name+"は";$('rType').textContent=T[0];$('rSub').textContent=T[1]+"タイプ";
+  $('rGood').innerHTML=T[2].map(x=>`<li>${x}</li>`).join('');$('rCare').textContent="気をつけたいのは、"+T[3]+"ところ";
+  $('rKey').textContent=Y[0];$('rYear').textContent=Y[1];
+  const st=n=>"★".repeat(n)+"☆".repeat(5-n);
+  $('rStars').innerHTML=`<span>仕事</span><b>${st(Y[2][0])}</b><span>お金</span><b>${st(Y[2][1])}</b><span>人間関係</span><b>${st(Y[2][2])}</b>`;
+  $('rMonth').textContent=best.n;$('rMonthD').textContent=MDESC[best.t];
+}
+// 手紙：長押しでひらく
+const env=$('env'),ringC=$('ringC');let t0=0,raf=0;
+function hold(){const p=Math.min(1,(performance.now()-t0)/800);ringC.style.strokeDashoffset=226*(1-p);if(p>=1){openLetter();return}raf=requestAnimationFrame(hold)}
+function start(e){e.preventDefault();t0=performance.now();raf=requestAnimationFrame(hold)}
+function stop(){cancelAnimationFrame(raf);ringC.style.strokeDashoffset=226}
+env.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>env.addEventListener(ev,stop));
+function openLetter(){cancelAnimationFrame(raf);$('letterClosed').style.display='none';$('letterOpen').style.display='block'}
+$('toResult').onclick=()=>show('s4');
+
+// シェア画像（句読点なし）
+async function makeImg(){
+  try{await document.fonts.load('800 40px "Shippori Mincho"');await document.fonts.load('500 20px "Shippori Mincho"')}catch(e){}
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#0b1530");gr.addColorStop(.6,"#1c2f5c");gr.addColorStop(1,"#0b1530");c.fillStyle=gr;c.fillRect(0,0,W,H);
+  c.strokeStyle="rgba(240,198,116,.6)";c.lineWidth=3;c.strokeRect(40,40,W-80,H-80);
+  const F=(w,s)=>`${w} ${s}px "Shippori Mincho", serif`;c.textAlign="center";
+  c.fillStyle="#e2b86a";c.font=F(700,36);c.fillText("陰陽天眼2027",W/2,150);
+  c.fillStyle="#f6efe0";c.font=F(500,42);c.fillText(R.name+"のタイプは",W/2,280);
+  c.fillStyle="#f0c674";c.font=F(800,190);c.fillText(R.T[0],W/2,490);
+  c.fillStyle="#f6efe0";c.font=F(500,46);c.fillText(R.T[1],W/2,580);
+  c.fillStyle="rgba(240,198,116,.5)";c.fillRect(W/2-220,650,440,2);
+  c.fillStyle="#e2b86a";c.font=F(500,38);c.fillText("2027年は",W/2,750);
+  c.fillStyle="#f0c674";c.font=F(800,72);c.fillText(R.Y[0],W/2,850);
+  c.fillStyle="#f6efe0";c.font=F(500,44);c.fillText("いちばんの勝負の月　"+R.best.n,W/2,960);
+  c.fillStyle="rgba(240,198,116,.5)";c.fillRect(W/2-220,1030,440,2);
+  c.fillStyle="#b9b2a2";c.font=F(500,30);c.fillText("生年月日だけで無料診断",W/2,1150);
+  c.fillStyle="#f0c674";c.font=F(700,40);c.fillText("青龍孔一",W/2,1220);
+  return cv;}
+let blob=null;
+$('toShare').onclick=async()=>{show('s5');const cv=await makeImg();$('shareImg').src=cv.toDataURL('image/png');$('shareImg').style.display='block';cv.toBlob(b=>blob=b,'image/png')};
+$('saveBtn').onclick=async()=>{if(!blob)return;const f=new File([blob],"onmyo-tengan-2027.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText()})}catch(e){}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click()}};
+function shareText(){return `陰陽天眼2027でみたら「${R.T[0]}」タイプ。2027年は${R.Y[0]}、勝負の月は${R.best.n}でした。 #陰陽天眼2027`}
+$('xBtn').onclick=()=>{const u=LINKS.site||location.href.split('#')[0];window.open("https://x.com/intent/post?text="+encodeURIComponent(shareText())+"&url="+encodeURIComponent(u),"_blank")};
+$('lineBtn').href=LINKS.line;$('kanteiBtn').href=LINKS.kantei;
+$('again').onclick=()=>location.reload();
+</script>
+</body>
+</html>
