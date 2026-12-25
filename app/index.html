@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>陰陽天眼｜生年月日でわかる、あなたと大切な人</title>
+<meta name="description" content="生年月日だけで、あなたのタイプ、2027年の流れ、大切な人との相性がわかる。監修：青龍孔一">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ec;--card:#fff;--navy:#1f3a73;--navy2:#0b1530;--gold:#e2b04f;--gold2:#c9962f;--ink:#2a2f3c;--dim:#8a8577;--line:#eadfc7;--pink:#f3c9c4;--sky:#cfe3f5}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Zen Maru Gothic",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.mincho{font-family:"Shippori Mincho",serif}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 110px;min-height:100vh}
+.scr{display:none;animation:fade .45s}.scr.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{text-align:center;font-family:"Shippori Mincho",serif;font-size:30px;font-weight:800;color:var(--navy);letter-spacing:.08em;margin:6px 0}
+h2{font-size:18px;color:var(--navy);margin:6px 0 12px}
+.logo{text-align:center;font-size:12px;letter-spacing:.4em;color:var(--gold2);margin-top:10px}
+.lead{text-align:center;font-size:15px;line-height:1.9}
+.chara{display:block;margin:14px auto 0;width:130px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:14px;box-shadow:0 4px 14px rgba(31,58,115,.05)}
+label{display:block;font-size:13px;color:var(--dim);margin:12px 0 6px}
+.row{display:flex;gap:8px}
+input,select{font-family:inherit;font-size:16px;color:var(--ink);background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:12px 10px;width:100%}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--navy);border:0;border-radius:14px;padding:14px;margin-top:14px;cursor:pointer}
+.btn:disabled{opacity:.4}
+.btn.gold{background:linear-gradient(180deg,#f0c674,#e2b04f);color:#2a1f08}
+.btn.line{background:#06c755}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.sm{font-size:14px;padding:10px;margin-top:10px}
+.note{font-size:12px;color:var(--dim);line-height:1.8;margin-top:8px;text-align:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-family:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;cursor:pointer;color:var(--ink)}
+.tag.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* full screens */
+.center{min-height:82vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.reading .chara{animation:read 1.5s ease-in-out infinite;width:150px}
+@keyframes read{0%,100%{transform:scale(.95);opacity:.8}50%{transform:scale(1.04);opacity:1}}
+.reading p{margin-top:16px;color:var(--navy);letter-spacing:.1em}
+body.dark{background:var(--navy2)}
+.lt-t{font-family:"Shippori Mincho",serif;font-size:21px;font-weight:700;color:#f6efe0;line-height:1.7}
+.lt-s{font-size:13px;color:#b9b2a2;margin-top:8px}
+.env{position:relative;width:260px;height:170px;margin-top:26px;background:#fffaf0;border-radius:8px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
+.env:before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.5%,#e8dcc2 50%,transparent 50.5%),linear-gradient(to bottom left,transparent 49.5%,#e8dcc2 50%,transparent 50.5%);background-size:50% 70%;background-repeat:no-repeat;background-position:left top,right top}
+.seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:"Shippori Mincho",serif;font-size:22px;font-weight:800}
+.ring{position:absolute;left:50%;top:48%;width:74px;height:74px;transform:translate(-50%,-50%) rotate(-90deg)}
+.ring circle{fill:none;stroke:var(--gold);stroke-width:4;stroke-dasharray:226;stroke-dashoffset:226}
+.hold{font-size:12px;color:#b9b2a2;margin-top:12px}
+.lopen{display:none;max-width:340px}
+.lopen .lt{font-family:"Shippori Mincho",serif;font-size:18px;line-height:2.1;color:#f6efe0;text-align:left}
+.lopen .sg{text-align:right;color:var(--gold);font-family:"Shippori Mincho",serif;margin-top:14px}
+/* home */
+.hello{display:flex;align-items:center;gap:12px;margin-top:4px}
+.hello img{width:56px}
+.hello .t{font-size:13px;color:var(--dim)}.hello .n{font-size:18px;font-weight:700;color:var(--navy)}
+.today{background:linear-gradient(135deg,#1f3a73,#0b1530);color:#f6efe0;border-radius:18px;padding:18px;margin-top:14px}
+.today .k{font-size:12px;color:var(--gold);letter-spacing:.15em}
+.today .m{font-family:"Shippori Mincho",serif;font-size:18px;line-height:1.8;margin-top:6px}
+.premium{border:2px solid var(--gold);background:#fffaf0;border-radius:18px;padding:16px;margin-top:14px;text-align:center}
+.premium .k{font-size:12px;color:var(--gold2);letter-spacing:.1em}
+.premium .t{font-family:"Shippori Mincho",serif;font-size:18px;font-weight:700;color:var(--navy);margin:6px 0}
+.timer{display:inline-block;margin-top:6px;font-size:13px;color:#c0645a;border:1px solid #e6b5ae;border-radius:999px;padding:4px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;position:relative;min-height:118px}
+.tile .ic{font-size:30px}
+.tile .tt{font-weight:700;color:var(--navy);margin-top:6px}
+.tile .ds{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.6}
+.tile .bd{position:absolute;top:10px;right:10px;font-size:10px;background:var(--navy);color:#fff;border-radius:999px;padding:2px 8px}
+.t1{background:#fdeeea}.t2{background:#eaf3fb}.t3{background:#fbf3df}.t4{background:#eef6ec}.t5{background:#f3eefa}.t6{background:#fff}
+/* result */
+.vs{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px}
+.vs .p{text-align:center;font-size:13px}.vs .dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle}
+.score{display:flex;align-items:baseline;gap:6px;margin-top:12px}
+.score .v{font-family:"Shippori Mincho",serif;font-size:44px;font-weight:800;color:var(--navy)}
+.score .l{margin-left:auto;font-size:14px;color:var(--gold2);font-weight:700}
+.bar{height:6px;background:#eee6d4;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e2b04f,#1f3a73)}
+.catch{font-family:"Shippori Mincho",serif;font-size:20px;font-weight:700;color:var(--navy);line-height:1.6;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-top:14px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;font-family:inherit;font-size:14px;background:none;border:0;padding:10px 0;color:var(--dim);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--navy);font-weight:700;border-color:var(--navy)}
+.txt{font-size:15px;line-height:1.95;margin-top:10px}
+.radar{display:block;margin:6px auto 0}
+.legend{text-align:center;font-size:12px;color:var(--dim)}
+.type{text-align:center;font-family:"Shippori Mincho",serif;font-size:50px;font-weight:800;color:var(--navy);letter-spacing:.2em}
+.sub{text-align:center;font-size:15px}
+ul.good{list-style:none;margin-top:10px}ul.good li{padding:7px 0 7px 24px;position:relative;font-size:15px;border-bottom:1px dashed var(--line)}ul.good li:before{content:"◎";position:absolute;left:0;color:var(--gold2)}
+.care{margin-top:8px;font-size:15px;padding-left:24px;position:relative}.care:before{content:"△";position:absolute;left:0;color:#c0645a}
+.key{text-align:center;font-family:"Shippori Mincho",serif;font-size:23px;font-weight:800;color:var(--navy);margin:4px 0}
+.stars{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:12px;font-size:15px}.stars b{color:var(--gold);letter-spacing:.15em;font-weight:500}
+.month{display:flex;align-items:center;gap:12px;margin-top:10px;background:#f6efdf;border-radius:14px;padding:12px}
+.month .v{font-family:"Shippori Mincho",serif;font-size:30px;font-weight:800;color:var(--navy);white-space:nowrap}
+.month .d{font-size:14px;line-height:1.6}
+.locked{filter:blur(5px);user-select:none;pointer-events:none}
+/* card */
+.stage{perspective:1000px;display:flex;justify-content:center;margin:14px 0 6px}
+.card{width:200px;height:300px;position:relative;transform-style:preserve-3d;transition:transform .9s;cursor:pointer}
+.card.open{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;border:2px solid var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.back{background:radial-gradient(circle at 50% 40%,#2a4381,#0b1530 70%)}
+.back .mon{width:100px;height:100px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--gold);font-family:"Shippori Mincho",serif}
+.front{transform:rotateY(180deg);background:linear-gradient(180deg,#132350,#0b1530)}
+.front .gn{font-family:"Shippori Mincho",serif;font-size:24px;font-weight:800;color:var(--gold);margin-top:14px;letter-spacing:.1em}
+.front .gy{font-size:11px;color:#b9b2a2;margin-top:4px}
+.msg{font-family:"Shippori Mincho",serif;font-size:19px;line-height:1.8;font-weight:700;text-align:center;color:var(--navy);margin-top:10px}
+details.gen{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}details.gen summary{cursor:pointer;font-size:13px;color:var(--dim)}
+.kaji{font-size:14px;line-height:1.9;color:var(--gold2);border-left:3px solid var(--gold2);padding-left:10px;margin-top:10px}
+.yn{width:170px;height:170px;border-radius:50%;border:4px solid var(--navy);display:flex;align-items:center;justify-content:center;margin:16px auto 6px;font-family:"Shippori Mincho",serif;font-size:42px;font-weight:800;color:var(--navy);background:#fff}
+/* friends */
+.fr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.fr .av{width:42px;height:42px;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center;font-family:"Shippori Mincho",serif;font-weight:800;color:var(--navy)}
+.fr .nm{font-weight:700}.fr .sb{font-size:12px;color:var(--dim)}
+.fr .go{margin-left:auto;color:var(--dim)}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px}
+.pair{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.pair b{color:var(--navy)}
+/* nav */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(440px,92%);background:#fff;border:1px solid var(--line);border-radius:999px;display:flex;justify-content:space-around;align-items:center;padding:8px 6px;box-shadow:0 6px 20px rgba(0,0,0,.08);z-index:9}
+nav button{background:none;border:0;font-family:inherit;font-size:11px;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 10px;border-radius:999px}
+nav button .i{font-size:20px}
+nav button.on{color:var(--navy);font-weight:700;background:#f2ecdf}
+nav .plus{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;font-size:26px;justify-content:center;padding:0}
+nav.hide{display:none}
+.back-link{font-size:14px;color:var(--navy);cursor:pointer;display:inline-block;margin:4px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;display:none;z-index:20}
+#shareImg{width:100%;border-radius:12px;margin-top:10px;display:none}
+.foot{text-align:center;font-size:11px;color:var(--dim);line-height:1.8;margin-top:24px}
+.invite{background:#fdeeea;border-radius:14px;padding:12px;margin-top:12px;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+
+<!-- はじめて -->
+<section class="scr" id="sStart">
+  <div class="logo">ONMYO TENGAN</div>
+  <h1>陰陽天眼</h1>
+  <p class="lead">生年月日だけで、<br>あなたと、大切な人のことがわかる。</p>
+  <div class="invite" id="invBox" style="display:none"></div>
+  <img class="chara" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20300%22%20width%3D%22300%22%20height%3D%22300%22%3E%3Cpath%20d%3D%22M70%20250%20Q40%20250%2046%20228%20Q52%20210%2074%20216%20Q78%20196%20100%20200%20Q118%20186%20134%20204%20L134%20250Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M232%20250%20Q262%20250%20256%20228%20Q250%20210%20228%20216%20Q224%20196%20202%20200%20Q184%20186%20168%20204%20L168%20250Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M214%20210%20Q262%20214%20258%20172%20Q255%20152%20238%20160%22%20fill%3D%22none%22%20stroke%3D%22%231f3a73%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M236%20158%20l14%20-16%20l6%2020z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M112%2096%20Q100%2062%20116%2044%20Q124%2072%20134%2088Z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M188%2096%20Q200%2062%20184%2044%20Q176%2072%20166%2088Z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M66%20196%20C66%20118%20104%2084%20150%2084%20C196%2084%20234%20118%20234%20196%20C234%20240%20196%20254%20150%20254%20C104%20254%2066%20240%2066%20196Z%22%20fill%3D%22%231f3a73%22/%3E%3Cpath%20d%3D%22M150%2084%20C196%2084%20234%20118%20234%20196%20C234%20240%20196%20254%20150%20254Z%22%20fill%3D%22%23274a8f%22/%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%22218%22%20rx%3D%2250%22%20ry%3D%2227%22%20fill%3D%22%23f7efd9%22/%3E%3Cpath%20d%3D%22M136%20118%20Q150%20104%20164%20118%20Q150%20132%20136%20118Z%22%20fill%3D%22%23f2c46a%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22118%22%20r%3D%224.5%22%20fill%3D%22%231f3a73%22/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%22166%22%20r%3D%227.5%22%20fill%3D%22%23f7efd9%22/%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22166%22%20r%3D%227.5%22%20fill%3D%22%23f7efd9%22/%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%22164%22%20r%3D%222.6%22%20fill%3D%22%231f3a73%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22164%22%20r%3D%222.6%22%20fill%3D%22%231f3a73%22/%3E%3Cpath%20d%3D%22M142%20184%20Q150%20190%20158%20184%22%20fill%3D%22none%22%20stroke%3D%22%23f7efd9%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M104%20190%20C84%20188%2078%20204%2064%20198%22%20fill%3D%22none%22%20stroke%3D%22%23f2c46a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M196%20190%20C216%20188%20222%20204%20236%20198%22%20fill%3D%22none%22%20stroke%3D%22%23f2c46a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" alt="">
+  <div class="box">
+    <label>ニックネーム</label>
+    <input id="myNick" maxlength="10" placeholder="例：こういち">
+    <label>生年月日</label>
+    <div class="row"><select id="myY"></select><select id="myM"></select><select id="myD"></select></div>
+    <button class="btn" id="myGo" disabled>はじめる（無料）</button>
+    <p class="note">生年月日は、このスマホの中だけに保存します。どこにも送りません。</p>
+  </div>
+  <p class="note">監修：青龍孔一</p>
+</section>
+
+<!-- 読んでいます -->
+<section class="scr" id="sRead"><div class="center reading">
+  <img class="chara" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20300%22%20width%3D%22300%22%20height%3D%22300%22%3E%3Cpath%20d%3D%22M70%20250%20Q40%20250%2046%20228%20Q52%20210%2074%20216%20Q78%20196%20100%20200%20Q118%20186%20134%20204%20L134%20250Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M232%20250%20Q262%20250%20256%20228%20Q250%20210%20228%20216%20Q224%20196%20202%20200%20Q184%20186%20168%20204%20L168%20250Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M214%20210%20Q262%20214%20258%20172%20Q255%20152%20238%20160%22%20fill%3D%22none%22%20stroke%3D%22%231f3a73%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M236%20158%20l14%20-16%20l6%2020z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M112%2096%20Q100%2062%20116%2044%20Q124%2072%20134%2088Z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M188%2096%20Q200%2062%20184%2044%20Q176%2072%20166%2088Z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M66%20196%20C66%20118%20104%2084%20150%2084%20C196%2084%20234%20118%20234%20196%20C234%20240%20196%20254%20150%20254%20C104%20254%2066%20240%2066%20196Z%22%20fill%3D%22%231f3a73%22/%3E%3Cpath%20d%3D%22M150%2084%20C196%2084%20234%20118%20234%20196%20C234%20240%20196%20254%20150%20254Z%22%20fill%3D%22%23274a8f%22/%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%22218%22%20rx%3D%2250%22%20ry%3D%2227%22%20fill%3D%22%23f7efd9%22/%3E%3Cpath%20d%3D%22M136%20118%20Q150%20104%20164%20118%20Q150%20132%20136%20118Z%22%20fill%3D%22%23f2c46a%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22118%22%20r%3D%224.5%22%20fill%3D%22%231f3a73%22/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%22166%22%20r%3D%227.5%22%20fill%3D%22%23f7efd9%22/%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22166%22%20r%3D%227.5%22%20fill%3D%22%23f7efd9%22/%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%22164%22%20r%3D%222.6%22%20fill%3D%22%231f3a73%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22164%22%20r%3D%222.6%22%20fill%3D%22%231f3a73%22/%3E%3Cpath%20d%3D%22M142%20184%20Q150%20190%20158%20184%22%20fill%3D%22none%22%20stroke%3D%22%23f7efd9%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M104%20190%20C84%20188%2078%20204%2064%20198%22%20fill%3D%22none%22%20stroke%3D%22%23f2c46a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M196%20190%20C216%20188%20222%20204%20236%20198%22%20fill%3D%22none%22%20stroke%3D%22%23f2c46a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" alt="">
+  <p id="readTxt">あなたのことを読んでいます</p>
+</div></section>
+
+<!-- 手紙 -->
+<section class="scr" id="sLetter"><div class="center">
+  <div id="lClosed" style="display:flex;flex-direction:column;align-items:center">
+    <p class="lt-t">あなた宛てに、<br>手紙が一通届いています</p>
+    <p class="lt-s" id="lTo"></p>
+    <div class="env" id="env"><div class="seal">天</div><svg class="ring" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" id="ringC"/></svg></div>
+    <p class="hold">長押しでひらく</p>
+  </div>
+  <div class="lopen" id="lOpen">
+    <p class="lt" id="lText"></p>
+    <p class="sg">青龍孔一</p>
+    <p class="lt-s" style="margin-top:10px">この手紙は、あなたにだけ表示されています</p>
+    <button class="btn gold" id="lNext" style="margin-top:24px">つづきを見る</button>
+  </div>
+</div></section>
+
+<!-- ホーム -->
+<section class="scr" id="sHome">
+  <div class="hello"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20300%22%20width%3D%22300%22%20height%3D%22300%22%3E%3Cpath%20d%3D%22M70%20250%20Q40%20250%2046%20228%20Q52%20210%2074%20216%20Q78%20196%20100%20200%20Q118%20186%20134%20204%20L134%20250Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M232%20250%20Q262%20250%20256%20228%20Q250%20210%20228%20216%20Q224%20196%20202%20200%20Q184%20186%20168%20204%20L168%20250Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M214%20210%20Q262%20214%20258%20172%20Q255%20152%20238%20160%22%20fill%3D%22none%22%20stroke%3D%22%231f3a73%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M236%20158%20l14%20-16%20l6%2020z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M112%2096%20Q100%2062%20116%2044%20Q124%2072%20134%2088Z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M188%2096%20Q200%2062%20184%2044%20Q176%2072%20166%2088Z%22%20fill%3D%22%23f2c46a%22/%3E%3Cpath%20d%3D%22M66%20196%20C66%20118%20104%2084%20150%2084%20C196%2084%20234%20118%20234%20196%20C234%20240%20196%20254%20150%20254%20C104%20254%2066%20240%2066%20196Z%22%20fill%3D%22%231f3a73%22/%3E%3Cpath%20d%3D%22M150%2084%20C196%2084%20234%20118%20234%20196%20C234%20240%20196%20254%20150%20254Z%22%20fill%3D%22%23274a8f%22/%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%22218%22%20rx%3D%2250%22%20ry%3D%2227%22%20fill%3D%22%23f7efd9%22/%3E%3Cpath%20d%3D%22M136%20118%20Q150%20104%20164%20118%20Q150%20132%20136%20118Z%22%20fill%3D%22%23f2c46a%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22118%22%20r%3D%224.5%22%20fill%3D%22%231f3a73%22/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%22166%22%20r%3D%227.5%22%20fill%3D%22%23f7efd9%22/%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22166%22%20r%3D%227.5%22%20fill%3D%22%23f7efd9%22/%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%22164%22%20r%3D%222.6%22%20fill%3D%22%231f3a73%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22164%22%20r%3D%222.6%22%20fill%3D%22%231f3a73%22/%3E%3Cpath%20d%3D%22M142%20184%20Q150%20190%20158%20184%22%20fill%3D%22none%22%20stroke%3D%22%23f7efd9%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M104%20190%20C84%20188%2078%20204%2064%20198%22%20fill%3D%22none%22%20stroke%3D%22%23f2c46a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M196%20190%20C216%20188%20222%20204%20236%20198%22%20fill%3D%22none%22%20stroke%3D%22%23f2c46a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" alt=""><div><div class="t" id="hDate"></div><div class="n" id="hName"></div></div></div>
+  <div class="today"><div class="k">今日のひとこと</div><div class="m" id="hToday"></div></div>
+  <div class="premium" id="pBanner"></div>
+  <div class="grid">
+    <div class="tile t1" data-go="addAisho"><div class="ic">💞</div><div class="tt">相性をみる</div><div class="ds">好きな人、推し、同僚との相性</div></div>
+    <div class="tile t2" data-go="sMe"><div class="ic">🐉</div><div class="tt">2027年のあなた</div><div class="ds">タイプと、勝負の月</div></div>
+    <div class="tile t3" data-go="sCard"><span class="bd">1日1回</span><div class="ic">🃏</div><div class="tt">今日のカード</div><div class="ds">今日の運勢をひく</div></div>
+    <div class="tile t4" data-go="sYN"><span class="bd">いつでも</span><div class="ic">🔮</div><div class="tt">YES or NO</div><div class="ds">迷っていることに答える</div></div>
+    <div class="tile t5" data-go="sGroup"><div class="ic">👥</div><div class="tt">グループ相性</div><div class="ds">チームや仲間の相関図</div></div>
+    <div class="tile t6" data-go="consult"><div class="ic">🖌️</div><div class="tt">青龍孔一に相談</div><div class="ds">大事な決断を、易で直接みる</div></div>
+  </div>
+  <div class="foot">陰陽天眼　監修：青龍孔一<br>東洋の占いにもとづく参考情報です。</div>
+</section>
+
+<!-- 相手の登録 -->
+<section class="scr" id="sAdd">
+  <span class="back-link" data-back>← もどる</span>
+  <h2>相手を生年月日で登録</h2>
+  <div class="box">
+    <label>ニックネーム</label>
+    <input id="fNick" maxlength="10" placeholder="例：ゆい">
+    <label>生年月日</label>
+    <div class="row"><select id="fY"></select><select id="fM"></select><select id="fD"></select></div>
+    <label>どんな人？</label>
+    <div class="tags" id="fRel"><button class="tag on">好きな人</button><button class="tag">推し</button><button class="tag">友達</button><button class="tag">家族</button><button class="tag">同僚・上司</button><button class="tag">お客様</button></div>
+    <button class="btn" id="fGo" disabled>相性をみる</button>
+  </div>
+</section>
+
+<!-- 相性の結果 -->
+<section class="scr" id="sAisho">
+  <span class="back-link" data-home>← ホーム</span>
+  <div class="box">
+    <div class="vs" id="aVs"></div>
+    <div class="catch" id="aCatch"></div>
+    <div class="tabs" id="aTabs"><button class="on" data-t="0">総合</button><button data-t="1">恋愛</button><button data-t="2">仕事</button></div>
+    <div class="score"><span class="v" id="aScore"></span><span>/100</span><span class="l" id="aLabel"></span></div>
+    <div class="bar"><i id="aBar"></i></div>
+    <p class="txt" id="aText"></p>
+    <svg class="radar" id="aRadar" width="300" height="270"></svg>
+    <div class="legend" id="aLeg"></div>
+    <p class="txt" id="aRadarTxt"></p>
+  </div>
+  <div class="box">
+    <h2 style="margin-bottom:4px">ふたりの今日</h2>
+    <p class="txt" id="aToday"></p>
+    <p class="note">毎日かわります</p>
+  </div>
+  <div class="box">
+    <h2 style="margin-bottom:4px">ふたりのことを、もっと深く</h2>
+    <p class="txt">この先どうなるか、どう動けばいいか。青龍孔一が易で直接みます。</p>
+    <a class="btn gold" target="_blank" data-link="kantei">青龍孔一に相談する</a>
+  </div>
+</section>
+
+<!-- 2027年のあなた -->
+<section class="scr" id="sMe">
+  <span class="back-link" data-home>← ホーム</span>
+  <div class="box">
+    <div class="note" style="margin-top:0" id="mName"></div>
+    <div class="type" id="mType"></div><div class="sub" id="mSub"></div>
+    <ul class="good" id="mGood"></ul><div class="care" id="mCare"></div>
+    <svg class="radar" id="mRadar" width="300" height="270"></svg>
+  </div>
+  <div class="box">
+    <h2>2027年のあなた</h2>
+    <div class="key" id="mKey"></div>
+    <div class="tabs" id="mTabs"><button class="on" data-t="0">総合</button><button data-t="1">仕事</button><button data-t="2">お金</button><button data-t="3">恋愛</button></div>
+    <p class="txt" id="mYear"></p>
+    <div class="stars" id="mStars"></div>
+    <div class="month"><div class="v" id="mMonth"></div><div class="d"><b>いちばんの勝負の月</b><br><span id="mMonthD"></span></div></div>
+  </div>
+  <div class="box" id="mBook"></div>
+  <div class="box">
+    <h2>結果をシェア</h2>
+    <button class="btn" id="mkImg">画像を作る</button>
+    <img id="shareImg" alt="">
+    <button class="btn ghost" id="saveImg" style="display:none">画像を保存する</button>
+    <button class="btn ghost" id="xPost">Xに投稿する</button>
+  </div>
+</section>
+
+<!-- 今日のカード -->
+<section class="scr" id="sCard">
+  <span class="back-link" data-home>← ホーム</span>
+  <h2>今日のカード</h2>
+  <div class="tags" id="cTheme"><button class="tag on">今日の運勢</button><button class="tag">恋愛</button><button class="tag">仕事</button></div>
+  <div class="stage"><div class="card" id="card"><div class="face back"><div class="mon">天</div></div><div class="face front"><canvas id="hx" width="200" height="200" style="width:100px;height:100px"></canvas><div class="gn" id="cName"></div><div class="gy" id="cYomi"></div></div></div></div>
+  <p class="note" id="cHint">カードをタップしてめくる（1日1枚）</p>
+  <div id="cRes" style="display:none">
+    <p class="msg" id="cMsg"></p>
+    <details class="gen"><summary>このカードのもとの言葉（易経・高島易断）</summary><p class="kaji" id="cKaji"></p><p class="txt" id="cSen"></p></details>
+    <p class="note">また明日ひけます</p>
+  </div>
+</section>
+
+<!-- YES or NO -->
+<section class="scr" id="sYN">
+  <span class="back-link" data-home>← ホーム</span>
+  <h2>YES or NO</h2>
+  <div class="box">
+    <label>迷っていることを、ひとつ</label>
+    <input id="ynQ" maxlength="60" placeholder="例：明日、誘ってもいい？">
+    <div class="tags" style="margin-top:10px" id="ynEx"><button class="tag">明日、誘ってもいい？</button><button class="tag">この仕事、受けていい？</button><button class="tag">今は待つべき？</button></div>
+    <button class="btn" id="ynGo">こたえを聞く</button>
+    <p class="note">「はい」か「いいえ」で答えられる聞き方にすると、よく当たります</p>
+  </div>
+  <div class="box" id="ynRes" style="display:none;text-align:center">
+    <div class="note" id="ynAsk" style="margin-top:0"></div>
+    <div class="yn" id="ynA"></div>
+    <p class="msg" id="ynMsg"></p>
+    <button class="btn ghost sm" id="ynAgain">ほかのことを聞く</button>
+  </div>
+</section>
+
+<!-- グループ相性 -->
+<section class="scr" id="sGroup">
+  <span class="back-link" data-home>← ホーム</span>
+  <h2>グループ相性</h2>
+  <div class="box"><p class="txt" style="margin-top:0">3人以上えらんでください</p><div id="gList"></div>
+  <button class="btn" id="gGo">相関図を出す</button><p class="note" id="gNote"></p></div>
+  <div class="box" id="gRes" style="display:none"></div>
+</section>
+
+<!-- 友達 -->
+<section class="scr" id="sFriends">
+  <h2>友達</h2>
+  <div class="row"><button class="btn" id="invBtn" style="margin-top:0">招待を送る</button><button class="btn ghost" data-go="addAisho" style="margin-top:0">生年月日で登録</button></div>
+  <div class="box"><div id="frList"></div></div>
+</section>
+
+<!-- マイページ -->
+<section class="scr" id="sMy">
+  <h2>マイページ</h2>
+  <div class="box"><div id="myInfo"></div><button class="btn ghost sm" data-go="sMe">2027年のあなたを見る</button></div>
+  <div class="box"><h2 style="margin-bottom:4px">もっと知りたい人へ</h2><p class="txt">12か月すべての流れと、毎月の「動くといい日」を、LINEで無料でお届けします。</p><a class="btn line" target="_blank" data-link="line">LINEで受け取る（無料）</a></div>
+  <div class="box"><button class="btn ghost sm" id="resetBtn">登録した情報をすべて消す</button></div>
+  <div class="foot">陰陽天眼　監修：青龍孔一<br>東洋の占いにもとづく参考情報です。結果を保証するものではありません。</div>
+</section>
+
+</div>
+<nav id="nav" class="hide">
+  <button data-nav="sHome" class="on"><span class="i">🏠</span>ホーム</button>
+  <button data-nav="sFriends"><span class="i">👥</span>友達</button>
+  <button data-nav="addAisho" class="plus">＋</button>
+  <button data-nav="sCard"><span class="i">🃏</span>カード</button>
+  <button data-nav="sMy"><span class="i">👤</span>マイ</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const LINKS={line:"https://lin.ee/xozxBZk",kantei:"https://lin.ee/xozxBZk"};
+const GUA=[{"n":1,"a":"乾為天","y":"けんいてん","u":"乾","l":"乾","k":"乾は、元（おお）いに亨（とお）る。貞（ただ）しきに利（よ）ろし。","s":["運気は盛大で、大いに事を為す時。ただし高ぶれば必ず悔いがある。","才ある者は時を見て進み、時ならざれば潜んで力を蓄えよ。","上に立つ者は公明正大、下の者は職分に勤勉であれ。"]},{"n":2,"a":"坤為地","y":"こんいち","u":"坤","l":"坤","k":"坤は元いに亨る。牝馬の貞に利ろし。君子往く攸（ところ）有り。先んずれば迷い、後るれば主を得て利ろし。西南には朋を得、東北には朋を喪う。貞に安んずれば吉。","s":["人に先立たず、後れて従えば主を得て吉。","和順して剛明な人に使われ、共同して利を得る。","急いで己の志を遂げようとすれば失う。"]},{"n":3,"a":"水雷屯","y":"すいらいちゅん","u":"坎","l":"震","k":"屯は元いに亨る、貞しきに利ろし。往く攸有るに用いること勿れ。侯を建つるに利ろし。","s":["危険の中で動く時。世運が開けるのを待ち、有為の才を蓄えよ。","性急に進むな。賢者を得て用いれば利。物価は安い。"]},{"n":4,"a":"山水蒙","y":"さんすいもう","u":"艮","l":"坎","k":"蒙は亨る。我より童蒙に求むるに匪（あら）ず、童蒙より我に求む。初筮は告ぐ。再三すれば瀆（けが）る、瀆るれば告げず。貞しきに利ろし。","s":["智や策略に迷い、方向が定まらない。初志を決して動かさず、信のおける智者（師）に従え。","心労・疑惑が多く、思慮が定まらない。整理しようとして障りがある。","手形の授受に注意。物価は今安く後に高い。"]},{"n":5,"a":"水天需","y":"すいてんじゅ","u":"坎","l":"乾","k":"需は孚（まこと）有り、光（おお）いに亨る。貞しくして吉。大川を渉るに利ろし。","s":["心力を沈重にして、第五爻の時が至るのを待て。","急進すれば人に迷惑を及ぼす。"]},{"n":6,"a":"天水訟","y":"てんすいしょう","u":"乾","l":"坎","k":"訟は孚有れども窒（ふさ）がる。惕（おそ）れて中すれば吉、終うれば凶。大人を見るに利ろし。大川を渉るに利ろしからず。","s":["諸事その始めを審らかにし、是非を明らかにせよ。","争いを好む者に注意。","軍事なら我が策略が齟齬する。持重して第五爻を待て。和するもよい。"]},{"n":7,"a":"地水師","y":"ちすいし","u":"坤","l":"坎","k":"師は貞し。丈人なれば吉にして咎无し。","s":["衆を率いる事、争い事が起こる。奸雄が事を起こす。","道をもって排除すれば志を遂げ、世に師範と仰がれる。","心身安からず、住居に苦労がある。争いがあり物価は下がる。"]},{"n":8,"a":"水地比","y":"すいちひ","u":"坎","l":"坤","k":"比は吉。原（たず）ね筮して元永貞なれば咎无し。寧（やす）からざるもの方（まさ）に来る。後るる夫は凶。","s":["大業を容易に遂げ得る。親しむべき人を選び、生涯その親しみを失うな。","高貴の人に頼めば成就する。願望は叶う。出行は親しみを得る。物価は安い。"]},{"n":9,"a":"風天小畜","y":"ふうてんしょうちく","u":"巽","l":"乾","k":"小畜は亨る。密雲あれど雨ふらず、我が西の郊（こう）よりす。","s":["思うに任せず鬱々とする。開運を待ち、成熟を期せ。","女子の威力が行われる。他家と争う。","小さな事は成る。"]},{"n":10,"a":"天沢履","y":"てんたくり","u":"乾","l":"兌","k":"虎の尾を履む。人を咥（か）まず。亨る。","s":["危うきを踏む時。へりくだって和をもって礼を守れ。","武人・剛強な長官に仕える。規則を守れ。"]},{"n":11,"a":"地天泰","y":"ちてんたい","u":"坤","l":"乾","k":"泰は小往き大来る。吉にして亨る。","s":["万事意のごとく成る。ただし泰が極まれば否となるのは天理、早く謀らねば及ばない。","上下の秩序が備わる。商家は繁昌、家族は和し身は安泰。善人の世が行われる時。"]},{"n":12,"a":"天地否","y":"てんちひ","u":"乾","l":"坤","k":"否は人に匪（あら）ず。君子の貞に利ろしからず。大往き小来る。","s":["君子の志が通らない時。運はよろしくない。閉塞。","陰が長じ小人が盛ん。正当な言論も通らず、生活は困窮する。","百事交通せず、志が塞がる。商家は売買の失あり。"]},{"n":13,"a":"天火同人","y":"てんかどうじん","u":"乾","l":"離","k":"人に同じくするに野に于（おい）てす。亨る。大川を渉るに利ろし。君子の貞に利ろし。","s":["天下の人と親しみ、公明正大で衆の助けを得て大志を遂げる。美名を世に遺す。","交際・愛情の事。智ある者と金ある者とが共同して利を得る。"]},{"n":14,"a":"火天大有","y":"かてんたいゆう","u":"離","l":"乾","k":"大有は元いに亨る。","s":["天運盛大で力がある。寛仁大度、高位の望みに帰する。","富豪が良い支配人を得て財産を保つ。ただし眼明の智がなければ宝があっても知らず、得る所がない。"]},{"n":15,"a":"地山謙","y":"ちざんけん","u":"坤","l":"艮","k":"謙は亨る。君子は終り有り。","s":["人は十歳以上で自活の計を、二十歳以上で一家の計を、三十以上で子の計を、四十以上で老後の計を立てるべし。","へりくだって人を敬すれば吉。己の力を立てなくても事は成就する。屈して後に伸びる。"]},{"n":16,"a":"雷地豫","y":"らいちよ","u":"震","l":"坤","k":"豫は侯を建て師を行るに利ろし。","s":["運気は盛ん。上位の人から引き立てがある。安居して危うきを思い、富貴にあって貧を忘れるな。","主人は弱いが良妻があって家事が治まる。大事を委任する。祭祀は吉。物価騰貴。"]},{"n":17,"a":"澤雷隨","y":"たくらいずい","u":"兌","l":"震","k":"隨は元（おお）いに亨（とお）る、貞しきに利（よろ）し、咎なし。","s":["他人の事業に加盟する時。一方より従えば事は成る。ただし正邪を弁えよ。","己の我を張らず、目上・時勢に従えば吉。","女子は嫁ぐ話がまとまりやすい。"]},{"n":18,"a":"山風蠱","y":"さんぷうこ","u":"艮","l":"巽","k":"蠱は元いに亨る。大川を渉るに利し。甲に先だつこと三日、甲に後るること三日。","s":["災害は外から来るのではなく内から起こる。蟻の穴から堤防が崩れる。","長女少男の色情で一家混乱。家政の破れを勉強して回復すべき時。","天下無事で奢侈に流れ、内に奸がある。破損修復。物品粗悪、取引に故障。寡婦の淫奔。"]},{"n":19,"a":"地澤臨","y":"ちたくりん","u":"坤","l":"兌","k":"臨は元いに亨る、貞しきに利し。八月に至りて凶あり。","s":["盛運、家道が興る。ただし八ヶ月に至って不和を懐く。","人に求められ、愛される。志願成就、親和。"]},{"n":20,"a":"風地觀","y":"ふうちかん","u":"巽","l":"坤","k":"観は盥（てあら）いて薦（すす）めず、孚（まこと）ありて顒若（ぎょうじゃく）たり。","s":["身を慎み志行を正しくし、信義をもって交われば、期せずして幸福が来る。","外見はよいが内実は空乏。賄賂が行われる。","物価は今後大いに高下がある。"]},{"n":21,"a":"火雷噬嗑","y":"からいぜいごう","u":"離","l":"震","k":"噬嗑は亨る。獄を用うるに利し。","s":["間に妨げる者がある。除けば通じる。","争い・訴訟。腹立ち。交易。","一人の強梗な者が上下を隔てる。物価騰貴。"]},{"n":22,"a":"山火賁","y":"さんかひ","u":"艮","l":"離","k":"賁は亨る。小しく往く攸（ところ）あるに利し。","s":["外見を飾る。体裁を整える。","内実を充たせ。虚飾は長続きしない。"]},{"n":23,"a":"山地剝","y":"さんちはく","u":"艮","l":"坤","k":"剥は往く攸あるに利しからず。","s":["下席の者が上を侵す。家財が散じる。小人が君子を害する。","進んでも事は成らない。志が高すぎて後悔が多い。","落山、往けば退く象。人と財を失う。"]},{"n":24,"a":"地雷復","y":"ちらいふく","u":"坤","l":"震","k":"復は亨る。出入疾（やまい）なく、朋来りて咎なし。その道を反復し、七日にして来り復る。往く攸あるに利し。","s":["運が向く時。ただし五陰中の一陽のみなので、大事を為すには順をもってせよ。七日（七ヶ月）で復る。","去った者が帰る、貸した金が戻る。善心に復る。","病気快復、故障なし。立身。"]},{"n":25,"a":"天雷无妄","y":"てんらいむぼう","u":"乾","l":"震","k":"无妄は元いに亨る、貞しきに利し。其れ正に匪（あら）ざれば眚（わざわい）あり。往く攸あるに利しからず。","s":["百事望みを達する所なく、恭順にして无妄の時の移るのを待て。","事を窮めようとすれば天災人禍が並び起こる。身が正しくても意外の災いがある。","自然に任せて取らないのがよい。期せずして来る吉凶がある。正直にして天に任せよ。利を求めれば利あらず。"]},{"n":26,"a":"山天大畜","y":"さんてんたいちく","u":"艮","l":"乾","k":"大畜は貞しきに利し。家食せずして吉。大川を渉るに利し。","s":["幾多の艱難を経て進退出身する。諸事大いに蓄える。止まって時を待つ。","大人に吉兆、天下に名をなす。家に居らず外に出て吉。","上九に至れば大いに通じる。"]},{"n":27,"a":"山雷頤","y":"さんらいい","u":"艮","l":"震","k":"頤は貞しくして吉。頤を観て、自ら口実を求む。","s":["言語・飲食に注意すべき時。","事はまだ調わない。言語を慎め。"]},{"n":28,"a":"澤風大過","y":"たくふうたいか","u":"兌","l":"巽","k":"大過は棟撓（たわ）む。往く攸あるに利し、亨る。","s":["人才は集まるが無事に苦労する。船頭多くして船山に上る。災いは少ない。","小金で大きな物品を買う約束をし、現金がなく難儀する。","盛りが極まって衰えようとする。戦うべからず。心は大きいが行いが定まらない。柔を用いれば無事、剛を用いれば大事。"]},{"n":29,"a":"坎爲水","y":"かんいすい","u":"坎","l":"坎","k":"習坎は孚（まこと）あり、維（こ）れ心亨る。行けば尚ばるることあり。","s":["非常の災難、苦労、盗難。","居所が定まらない。君臣和せず一家離散。困難に陥る。","誠を守り、焦らず時を待て。"]},{"n":30,"a":"離爲火","y":"りいか","u":"離","l":"離","k":"離は貞しきに利し、亨る。牝牛を畜（やしな）えば吉。","s":["物に附き麗く。素直に思え。","急性で、多く人を引く。女の顔色美しい。","目前の僅少の利。罪人を押し伏せる。"]},{"n":31,"a":"澤山咸","y":"たくざんかん","u":"兌","l":"艮","k":"咸は亨る、貞しきに利し、女を取るは吉。","s":["百事吉。相談事・縁談は調う。","男から女にへりくだって求めれば成る。信義をもって交われば感応がある。","他から求められる。神に祈れば応がある。人に推されて立身出世する。"]},{"n":32,"a":"雷風恒","y":"らいふうこう","u":"震","l":"巽","k":"恒は亨る、咎なし、貞しきに利し、往く攸あるに利し。","s":["常の業を守れ。他に望むと事は必ず滞る。","人に信用されて運が来る。要路の貴顕に依れば意外の幸福。","親交は長久。"]},{"n":33,"a":"天山遯","y":"てんざんとん","u":"乾","l":"艮","k":"遯は亨る、小しく貞しきに利し。","s":["老父（乾）が退隠し、少男（艮）が家事を執って家運が衰える兆し。","君子が退き小人が時めく。退けば身は全く道は亨る。執着すれば敗れる。","投機は損。"]},{"n":34,"a":"雷天大壯","y":"らいてんたいそう","u":"震","l":"乾","k":"大壮は貞しきに利し。","s":["長男が老父の上で血気が過ぎ、和気に乏しい。","正道を行えば吉。力任せは敗れる。"]},{"n":35,"a":"火地晉","y":"かちしん","u":"離","l":"坤","k":"晋は、康侯用て馬を錫うこと蕃庶（はんしょ）、昼日に三たび接す。","s":["運気盛ん。上位の人の寵愛を受ける。","華美にして栄える。出世・昇進。"]},{"n":36,"a":"地火明夷","y":"ちかめいい","u":"坤","l":"離","k":"明夷は艱（なや）みて貞しきに利し。","s":["智があっても用いられず、能があっても妨げられる。","火災・盗難の恐れ。意外の禍。才能を隠して守れ。","物価高し。"]},{"n":37,"a":"風火家人","y":"ふうかかじん","u":"巽","l":"離","k":"家人は女の貞に利し。","s":["一家和合、安心の時。家事を斉えよ。"]},{"n":38,"a":"火澤睽","y":"かたくけい","u":"離","l":"兌","k":"睽は小事に吉。","s":["大事は成らず小事は吉。人と意見が合わず、背き離れる。","家内に不和、親子兄弟・夫婦・嫁姑の反目。","柔和をもって相手の志を察すれば、背いた者も終に通ずる。疑念を去れ。"]},{"n":39,"a":"水山蹇","y":"すいざんけん","u":"坎","l":"艮","k":"蹇は西南に利しく、東北に利しからず。大人を見るに利し、貞しくして吉。","s":["艱難・故障、思うように運ばない。百事滞る。","身を反省して時を待てば自ずから解ける。大人（有力者）の助けを求めよ。","物価は高い。健康に注意。旅行は見合わせよ。"]},{"n":40,"a":"雷水解","y":"らいすいかい","u":"震","l":"坎","k":"解は西南に利し。往く所なければ、それ来り復りて吉。往く攸あれば、夙（はや）くして吉。","s":["苦労が解ける、難が去る。旅行・出産に吉。","利害を説き解けば事は解決する。罪ある者は赦しを得る。","喜びが来るが、油断すれば再び難。事は早く処理せよ。"]},{"n":41,"a":"山澤損","y":"さんたくそん","u":"艮","l":"兌","k":"損は孚あれば、元吉にして咎なし、貞にすべし、往く攸あるに利し。曷をか之れ用いん、二簋（にき）用て享（まつ）るべし。","s":["辛苦して功顕れず。志を屈しなければ吉兆あり。","短慮・深欲は凶。一時の怒りで身を害す。","先に損して後に益を得る。誠をもって出費すれば報いられる。"]},{"n":42,"a":"風雷益","y":"ふうらいえき","u":"巽","l":"震","k":"益は往く攸あるに利し、大川を渉るに利し。","s":["我が意に従って事が成る時。家業繁昌。","大事業に着手してよい。上位の恩恵を受ける。","ただし益の極（上九）で私欲に走れば撃たれる。"]},{"n":43,"a":"澤天夬","y":"たくてんかい","u":"兌","l":"乾","k":"夬は王庭に揚ぐ。孚ありて号（さけ）ぶ、厲うきことあり。邑より告ぐ、戎（じゅう）に即くに利しからず、往く攸あるに利し。","s":["夬は決（けっ）する。五陽が一陰を決し去る時。"]},{"n":44,"a":"天風姤","y":"てんぷうこう","u":"乾","l":"巽","k":"姤は女壮（さか）んなり。女を取るに用うるなかれ。","s":["我と相手の志が合わない。美女に惑わされる。思いがけない出会い。","物事の始めに注意。小さな禍根が後に大きくなる。","縁談は凶（女壮）。"]},{"n":45,"a":"澤地萃","y":"たくちすい","u":"兌","l":"坤","k":"萃は亨る。王、有廟に假（いた）る。大人を見るに利し、亨る、貞しきに利し。大牲を用うれば吉、往く攸あるに利し。","s":["人・物が集まる。富有繁華。","ただし宰相（九四）を経由して事を運ぶ順序を守れ。","神仏に祈れば通ずる。不慮の災いに備えよ。"]},{"n":46,"a":"地風升","y":"ちふうしょう","u":"坤","l":"巽","k":"升は元いに亨る。用て大人を見る、恤うるなかれ。南征して吉。","s":["順って進み立身出世する時。大徳に順えば昇進。","急がず小を積め。南方に吉。"]},{"n":47,"a":"澤水困","y":"たくすいこん","u":"兌","l":"坎","k":"困は亨る。貞なり、大人は吉にして咎なし。言うことあれども信ぜられず。","s":["運気困難、労苦極まる。志を磨いて時を待て。","言っても信じられない。口舌を慎め。","物価下落。金銭に窮する。"]},{"n":48,"a":"水風井","y":"すいふうせい","u":"坎","l":"巽","k":"井は、邑を改めて井を改めず。喪うことなく得ることなし。往来井井たり。汔（ほとん）ど至らんとして、また未だ井に繘（つるべなわ）せず、その瓶を羸（やぶ）る、凶。","s":["自分は変わらず人に用いられて功を為す。","才能あって用いられるのを待つ時。最後まで手を抜くな。"]},{"n":49,"a":"澤火革","y":"たくかかく","u":"兌","l":"離","k":"革は巳日（いじつ）にして乃ち孚あり。元いに亨りて貞しきに利し、悔い亡ぶ。","s":["古きを去り新しきに就く時。因循姑息はならない。","しかし時を得なければ失敗する。衆議を尽くして信を得てから改めよ。"]},{"n":50,"a":"火風鼎","y":"かふうてい","u":"離","l":"巽","k":"鼎は元いに吉にして亨る。","s":["必ず発達する。三足のように三者協力して成る。","新しい事を始め、地位が定まる。"]},{"n":51,"a":"震爲雷","y":"しんいらい","u":"震","l":"震","k":"震は亨る。震の来るとき虩虩（げきげき）たり、笑言啞啞（あくあく）たり。震は百里を驚かせども、匕鬯（ひちょう）を喪わず。","s":["男子が志を立てて勉強し名を揚げる時。新たに長ずる者。","声あって形なし＝始めあって終わりなき事に注意。百折不撓で勉めよ。","驚くことがあるが、恐れ慎めば後に笑う。"]},{"n":52,"a":"艮爲山","y":"ごんいさん","u":"艮","l":"艮","k":"その背に艮まりて、その身を獲ず。その庭に行きて、その人を見ず。咎なし。","s":["止まるべき時。事が塞がって進まない。安静にせよ。","二者が背き合い和しない。","物価は上がって動かない。"]},{"n":53,"a":"風山漸","y":"ふうざんぜん","u":"巽","l":"艮","k":"漸は女の帰（とつ）ぐに吉。貞しきに利し。","s":["運が来て立身出世する時。徐々に進む。","女子の縁談は吉。急ぐな。"]},{"n":54,"a":"雷澤歸妹","y":"らいたくきまい","u":"震","l":"兌","k":"帰妹は征けば凶、利しき攸なし。","s":["事が正しくなく害が起こる時、志願を急ぐな。","夫婦不和。悦びで動いて誤る。","百事終わりが悪い。"]},{"n":55,"a":"雷火豐","y":"らいかほう","u":"震","l":"離","k":"豊は亨る。王これに假る。憂うるなかれ、日中に宜し。","s":["盛運、労して利を得る。","ただし盛りは続かない、慮れ。自力を過信せず他の力を得よ。","表面は盛大でも内実が暗いことがある。"]},{"n":56,"a":"火山旅","y":"かざんりょ","u":"離","l":"艮","k":"旅は小しく亨る。旅は貞にして吉。","s":["官員・公使・領事の赴任。旅行。","人の愛敬薄く、身は止まっても心は止まらない。","出家・僧侶に関わる。傲慢は災いを招く。"]},{"n":57,"a":"巽爲風","y":"そんいふう","u":"巽","l":"巽","k":"巽は小しく亨る。往く攸あるに利し。大人を見るに利し。","s":["進退決せず迷う。優柔不断。","媚び・おだてる風俗に注意。","大人に従えば小しく亨る。"]},{"n":58,"a":"兌爲澤","y":"だいたく","u":"兌","l":"兌","k":"兌は亨る、貞しきに利し。","s":["和悦で交わる。言語・飲食・金銭の事。親和。","色情・口舌の争いに注意、是非を明らかにせよ。"]},{"n":59,"a":"風水渙","y":"ふうすいかん","u":"巽","l":"坎","k":"渙は亨る。王、有廟に假る。大川を渉るに利し、貞しきに利し。","s":["困難が解散する、春風が氷を解くように。","危険を過ぎて冥護を受ける。大いに解けて後に大いなる喜び。","ただし人心・財が散ずる恐れもある。神仏を敬え。"]},{"n":60,"a":"水澤節","y":"すいたくせつ","u":"坎","l":"兌","k":"節は亨る。苦節は貞にすべからず。","s":["節度・忍耐・倹約の時。度を失えば困窮。","止まるべき時。物価安い。","ただし節に過ぎて頑固になれば凶。"]},{"n":61,"a":"風澤中孚","y":"ふうたくちゅうふ","u":"巽","l":"兌","k":"中孚は豚魚にして吉。大川を渉るに利し、貞しきに利し。","s":["誠をもって交われば通ずる。","船に乗る・渡航に吉。悦んで人に従う。","虚名・口先だけでは通じない。"]},{"n":62,"a":"雷山小過","y":"らいざんしょうか","u":"震","l":"艮","k":"小過は亨る、貞しきに利し。小事に可なり、大事に可ならず。飛鳥これが音を遺す。上るに宜しからず、下るに宜し。大吉。","s":["傲慢なれば災い、謙遜なれば愛敬され幸福。","小事は可、大事は不可。高望みするな。"]},{"n":63,"a":"水火既濟","y":"すいかきせい","u":"坎","l":"離","k":"既済は亨ること小なり。貞しきに利し。初めは吉にして終わりは乱る。","s":["運気の始めは整っているが、後に乱れる。","陰陽相合して事成るが、先に合い後に離れる。","新規は控え、守りを固めよ。"]},{"n":64,"a":"火水未濟","y":"かすいびせい","u":"離","l":"坎","k":"未済は亨る。小狐汔（ほとん）ど済らんとして、その尾を濡らす。利しき攸なし。","s":["足らぬを助け合い協力する時。急ぐな、順次に事を行え。","軽率なら失敗。初めは決定しない、明日を待て。","物価は初め安い。"]}];
+const MSG=["勢いに乗れる日。ただし調子に乗ると足をすくわれる。", "前に出るより、支える側に回る日。人に合わせるほど運が開く。", "始めたばかりで、思うように進まない日。焦らず、助けてくれる人を探そう。", "迷いが多い日。一人で悩まず、詳しい人に素直に聞こう。", "待つのが正解の日。慌てず、おいしいものでも食べて時を待とう。", "言い争いになりやすい日。勝とうとせず、早めに引くのが吉。", "チームで動く日。まとめ役をはっきり決めると勝てる。", "人と仲良くなれる日。迷っているなら、早めに声をかけよう。", "少しだけ足止めされる日。今は小さく蓄える時。", "虎のしっぽを踏むような日。礼儀正しく、慎重に進めば大丈夫。", "物事がすっと通る日。人との関係も仕事も、うまく回る。", "話が通じにくい日。無理に押さず、静かに力をためよう。", "仲間が集まる日。隠しごとなく、オープンに動こう。", "実りが大きい日。手に入れたものを人に分けると、長続きする。", "一歩引くほど得をする日。自慢しない人が、最後に勝つ。", "楽しい予感の日。準備をしておけば、チャンスにすぐ乗れる。", "流れに乗る日。自分から動くより、いい人についていこう。", "放っておいた問題が出てくる日。今手を入れれば、立て直せる。", "運気が上がり始める日。自分から近づいていこう。ただし長くは続かない。", "よく観る日。動く前に、まわりと自分をじっくり見よう。", "邪魔ものを噛み砕く日。はっきり言うべきことは、言ってよし。", "見た目を整える日。中身があれば、飾りがそれを引き立てる。", "はがれ落ちる日。大きな勝負はせず、守りに徹しよう。", "もう一度始まる日。一度やめたことを、少しずつ再開しよう。", "自然体がいちばんの日。計算や下心は裏目に出る。", "力をためる日。学んだこと、蓄えたことが、あとで大きく生きる。", "口に気をつける日。食べすぎと言いすぎに注意。", "背負いすぎの日。一人で抱えず、荷物を分けよう。", "困難が重なる日。逃げずに、一つずつ誠実に越えていこう。", "明るく輝く日。ただし一人では燃え続けられない。支えを大事に。", "心が通じ合う日。素直な気持ちを伝えると響く。", "いつも通りが一番の日。続けてきたことを、変えずに続けよう。", "引くが勝ちの日。退くのは負けではなく、次への準備。", "勢いのある日。ただし力任せはだめ。礼儀を忘れずに。", "日が昇るように伸びる日。目上の人に引き立てられる。", "光が隠れる日。力をひけらかさず、静かに耐えよう。", "身内を大事にする日。家や職場の足元を整えよう。", "すれ違いやすい日。違いを認めれば、小さなことはうまくいく。", "足止めの日。無理に進まず、助けてくれる人を頼ろう。", "ほどける日。悩みが解ける。片付けは早めに。", "先に出す日。損して得とれ。手放すことで返ってくる。", "増える日。人のために動くほど、自分にも返ってくる。", "決める日。迷いを断ち切ろう。ただし強引すぎないこと。", "思いがけない出会いの日。ただし、うますぎる話には注意。", "人が集まる日。集まりや会合に顔を出すと吉。", "少しずつ上がっていく日。一歩ずつ、着実に進もう。", "行き詰まる日。言い訳せず、じっと耐えれば道が開く。", "井戸のように、変わらず役に立つ日。地道な努力が人を助ける。", "変える日。古いやり方を思い切って変えると、うまくいく。", "新しいものが整う日。いい仲間と組むと、大きな成果になる。", "びっくりすることが起きる日。慌てなければ、あとで笑い話になる。", "止まる日。動かずに、考えを整理しよう。", "順番が大事な日。手順を踏めば、確実に進む。", "順番を間違えやすい日。焦って決めず、立場をわきまえよう。", "最高に盛り上がる日。盛りの次は下り。今を楽しみつつ備えも。", "旅人のような日。慣れない場所では、謙虚にふるまおう。", "風のように入り込む日。柔らかく、何度も伝えると届く。", "楽しく話せる日。笑顔が運を呼ぶ。ただし口のすべりに注意。", "散っていく日。こだわりを手放すと、心が軽くなる。", "ほどほどが大事な日。使いすぎ、やりすぎにブレーキを。", "真心が通じる日。誠実な言葉は、相手の心に届く。", "小さなことはうまくいく日。大きな背伸びはしないこと。", "うまくまとまる日。完成のあとこそ、気をゆるめずに。", "まだ途中の日。あきらめなければ、きっと形になる。"];
+const G="甲乙丙丁戊己庚辛壬癸",Z="子丑寅卯辰巳午未申酉戌亥";
+const ZE=[4,2,0,0,2,1,1,2,3,3,2,4];
+const TRI={"乾":[1,1,1],"兌":[1,1,0],"離":[1,0,1],"震":[1,0,0],"巽":[0,1,1],"坎":[0,1,0],"艮":[0,0,1],"坤":[0,0,0]};
+const TYPES={
+"甲":["大木","芯の強いリーダー",["芯がぶれない","長い目で考えられる","人の先頭に立てる"],"意地を張りやすい","曲がらないぶん、人とぶつかりやすい。時には枝を下に伸ばす柔らかさを。","人の先頭に立つ仕事、長く育てていく事業"],
+"乙":["草花","しなやかな粘り強さ",["人に合わせられる","粘り強い","場の空気が読める"],"本音をしまいこみがち","合わせすぎて、自分の本音を見失いやすい。","人と人をつなぐ仕事、調整役"],
+"丙":["太陽","人を照らす主役",["明るさで人を集める","動き出しが早い","隠しごとをしない"],"熱くなりすぎる","熱が強すぎると、まわりが疲れてしまう。","人前に出る仕事、営業、発信"],
+"丁":["灯火","心を温める情熱",["一人ひとりに寄り添える","集中力が高い","内に情熱を秘めている"],"気分の波が出やすい","気持ちの波で火が揺れやすい。風よけになる仲間を。","一人ひとりに向き合う仕事、教える仕事"],
+"戊":["山","頼られる安定感",["どっしり落ち着いている","人から頼られる","約束を守る"],"腰が重くなりがち","動くべき時に、腰が重くなりやすい。","組織を守る仕事、管理、不動産"],
+"己":["田畑","人を育てる力",["人を育てられる","面倒見がいい","こつこつ続けられる"],"人の分まで抱え込みすぎる","人の分まで抱え込んで、自分が疲れやすい。","人を育てる仕事、支える仕事"],
+"庚":["鋼","筋を通す決断力",["決めるのが早い","筋を通す","困難に強い"],"言葉がきつくなりやすい","言葉が鋭く、人を傷つけやすい。鞘に収める時を知ること。","決断する仕事、立て直し"],
+"辛":["宝石","磨かれて光る感性",["本物を見抜く目がある","美意識が高い","細かいところまで丁寧"],"傷つきやすい","傷つきやすく、プライドが高め。磨かれる場所を自分で選ぶこと。","質を見極める仕事、専門職、デザイン"],
+"壬":["大海","器の大きな自由人",["器が大きい","発想が自由","行動の範囲が広い"],"まとまりがなくなりがち","流れに任せすぎると、まとまらない。岸（目標）を決めること。","広く動く仕事、企画、旅"],
+"癸":["雨露","静かに助ける知恵",["人の気持ちに敏感","知恵がある","陰で人を支えられる"],"心配しすぎて動けなくなる","心配しすぎて、動けなくなりやすい。","知恵を使う仕事、研究、相談役"]};
+const YEAR={
+"傷官":["才能があふれ出す年",["言いたいこと、作りたいものを外に出すほど伸びる年です。","企画や発信で力が出ます。ただ、言いすぎて目上とぶつからないように。","アイデアがお金になる年。ただ、使い方が荒くならないように。","自分らしさを出すほど、魅力が伝わる年です。"],[4,3,3],"あなたの中に、まだ誰にも見せていない力があります。2027年は、それを外に出す年です。言葉にした分だけ、道が開けます。"],
+"食神":["楽しみながら実る年",["好きなことが形になり、自然と人が集まる年です。","楽しめる仕事ほど、成果が出ます。","好きなことにお金を使うと、それが返ってくる年です。","一緒にいて楽しい人との縁が深まる年です。"],[4,4,5],"がんばりすぎなくて大丈夫。2027年は、あなたが楽しんでいることが、そのまま実りになる年です。"],
+"劫財":["仲間と競い合う年",["人とのつながりで道が開ける年です。","ライバルがいるほど燃える年。仲間と組むと強い。","お金の出入りが荒くなります。貸し借りは慎重に。","まわりに人が集まり、恋のライバルも出やすい年です。"],[3,2,4],"2027年、あなたのまわりに人が集まります。一緒に走る仲間を、大切に選んでください。"],
+"比肩":["自分の足で立つ年",["自分のやり方を貫くのに向いた年です。","独立や、自分で決める仕事に向いています。","自分で稼ぐ力が育つ年。人に頼らないこと。","対等に話せる相手との縁がある年です。"],[4,3,3],"誰かの答えを待たなくていい。2027年は、あなた自身の足で立つ年です。"],
+"正印":["学びが支えになる年",["目上の人の引き立てや、学びが実る年です。","資格や学びが、あとで大きく生きます。","急がず、蓄えるほど安定します。","包み込んでくれる人との縁がある年です。"],[3,3,4],"急がなくていい。2027年に学んだことは、必ずあとであなたを助けます。"],
+"偏印":["ひらめきが冴える年",["新しい分野や、一人で深めることに向いた年です。","人と違う発想が武器になります。","思いつきでお金を使わないこと。","少し変わった人に惹かれやすい年です。"],[3,2,3],"ふと浮かんだ考えを、捨てないでください。2027年は、ひらめきがあなたを遠くへ連れていきます。"],
+"正官":["認められる年",["昇進や信用が手に入りやすい年です。","誠実に動くほど、評価が上がります。","安定した収入につながる話が来ます。","真面目な出会いがある年。結婚の話にも縁があります。"],[5,4,4],"これまでの誠実さが、2027年に形になります。あなたを見ている人は、ちゃんといます。"],
+"偏官":["試練が力になる年",["プレッシャーは強め。でも乗り越えれば、立場が一段上がる年です。","厳しい仕事ほど、あなたを鍛えます。無理のしすぎには注意。","大きな出費に注意。守りを固めて。","刺激的な出会いがある年。ただ、振り回されないように。"],[4,3,2],"2027年、壁にぶつかることがあるかもしれません。でもその壁は、あなたを一段上へ押し上げるためのものです。"],
+"正財":["積み上げが実る年",["こつこつ続けてきたことが、形になる年です。","地道な仕事が評価され、お金につながります。","堅実にためるほど増える年。大きな賭けは避けて。","安心できる人との縁が深まる年です。"],[4,5,4],"積み上げてきたものは、消えていません。2027年、それが実を結びはじめます。"],
+"偏財":["お金が大きく動く年",["人脈や商売のチャンスが来る年です。","人とのつながりから、大きな仕事が来ます。","入るお金も出るお金も大きい年。見極めを大事に。","出会いが多く、華やかな年です。"],[4,4,4],"2027年、思いがけない話が舞い込みます。動くかどうかは、心が軽くなるほうを選んでください。"]};
+const MONTHS=[["1月","辛丑"],["2月","壬寅"],["3月","癸卯"],["4月","甲辰"],["5月","乙巳"],["6月","丙午"],["7月","丁未"],["8月","戊申"],["9月","己酉"],["10月","庚戌"],["11月","辛亥"],["12月","壬子"]];
+const GOODW={"正財":2,"正官":2,"正印":2,"食神":2,"偏財":1,"比肩":0,"偏印":0,"傷官":-1,"劫財":-1,"偏官":-1};
+const MDESC={"正財":"積み上げがお金に変わる月","正官":"認められ、話がまとまる月","正印":"助けと引き立てが来る月","食神":"楽しく動けて、実りがある月","偏財":"大きなお金の話が来る月","比肩":"自分の力で進める月","偏印":"ひらめきが冴える月","傷官":"言葉が強くなりやすい月","劫財":"お金の出入りが荒い月","偏官":"圧力が強まる月"};
+const CHONG=["子午","丑未","寅申","卯酉","辰戌","巳亥"],LIUHE=["子丑","寅亥","卯戌","辰酉","巳申","午未"],SANHE=["申子辰","亥卯未","寅午戌","巳酉丑"],GANHE=["甲己","乙庚","丙辛","丁壬","戊癸"];
+const has=(L,a,b)=>L.some(p=>p==a+b||p==b+a);
+const el=i=>Math.floor(i/2);
+const AX=["行動力","伝える力","ひらめき","考える力","決める力","慎重さ","続ける力","思いやり"];
+const AXW=[[1,.5,0,0,0],[0,1,0,0,.2],[.4,0,0,0,.6],[0,0,0,.2,1],[0,0,0,1,0],[0,0,.5,.5,0],[0,0,1,0,0],[0,.2,.4,0,.5]];
+
+// ===== 計算 =====
+function dayIdx(y,m,d){return((Math.round((Date.UTC(y,m-1,d)-Date.UTC(2000,0,1))/864e5)+54)%60+60)%60}
+function pillars(y,m,d){const JIE=[6,4,6,5,6,6,7,8,8,8,7,7];
+  let yy=y;if(m<2||(m==2&&d<4))yy--;const ys=((yy-4)%10+10)%10,yb=((yy-4)%12+12)%12;
+  const bi=d>=JIE[m-1]?m%12:(m-1+12)%12;const ord=(bi-2+12)%12;const ms=(((ys%5)*2+2)+ord)%10;
+  const di=dayIdx(y,m,d);return[G[ys]+Z[yb],G[ms]+Z[bi],G[di%10]+Z[di%12]];}
+function elems(ps){const c=[0,0,0,0,0];ps.forEach((p,i)=>{const w=i==2?1.4:1;c[el(G.indexOf(p[0]))]+=w;c[ZE[Z.indexOf(p[1])]]+=w});return c}
+function axes(ps){const c=elems(ps),t=c.reduce((a,b)=>a+b,0);const raw=AXW.map(w=>w.reduce((s,x,i)=>s+x*c[i],0)/t);
+  const mx=Math.max(...raw);return raw.map(v=>Math.round((1.5+3.5*v/mx)*10)/10)}
+function tsuhen(day,o){const d=G.indexOf(day),x=G.indexOf(o),de=el(d),xe=el(x),same=(d%2)==(x%2);
+  if(de==xe)return same?"比肩":"劫財";if((de+1)%5==xe)return same?"食神":"傷官";if((de+2)%5==xe)return same?"偏財":"正財";if((xe+2)%5==de)return same?"偏官":"正官";return same?"偏印":"正印";}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h}
+function todayStr(){const t=new Date();return t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate()}
+function months(dp){return MONTHS.map(([n,p])=>{const t=tsuhen(dp[0],p[0]);let s=GOODW[t];if(has(CHONG,dp[1],p[1]))s-=2;if(has(LIUHE,dp[1],p[1]))s+=1;return{n,t,s,cg:has(CHONG,dp[1],p[1])}})}
+function person(nick,y,m,d,rel){const ps=pillars(y,m,d);return{id:Date.now()+""+Math.floor(Math.random()*1e4),nick,y,m,d,rel:rel||"",ps,dp:ps[2]}}
+
+// 相性
+function relation(a,b){const ia=G.indexOf(a),ib=G.indexOf(b),ea=el(ia),eb=el(ib);
+  if(has(GANHE,a,b))return{c:"he"};if(ea==eb)return{c:"same"};
+  if((ea+1)%5==eb)return{c:"sei",g:0};if((eb+1)%5==ea)return{c:"sei",g:1};
+  if((ea+2)%5==eb)return{c:"koku",g:0};return{c:"koku",g:1}}
+function aisho(A,B){const r=relation(A.dp[0],B.dp[0]),ba=A.dp[1],bb=B.dp[1];
+  const lh=has(LIUHE,ba,bb),sh=SANHE.some(s=>s.includes(ba)&&s.includes(bb)&&ba!=bb),cg=has(CHONG,ba,bb);
+  const W={he:[20,28,10],same:[8,4,10],sei:[14,12,16],koku:[2,8,0]}[r.c];
+  const ca=A.ps?elems(A.ps):null,cb=B.ps?elems(B.ps):null;let comp=false;
+  if(ca&&cb){const weak=ca.indexOf(Math.min(...ca));comp=cb[weak]>=Math.max(...cb)*.6}
+  const sc=W.map((w,i)=>{let s=64+w+(lh?[10,12,6][i]:0)+(sh?[7,5,10][i]:0)-(cg?[10,6,12][i]:0)+(comp?6:0)+(ba==bb?3:0);return Math.max(36,Math.min(98,s))});
+  return{r,lh,sh,cg,comp,sc}}
+const LBL=s=>s>=85?"とても高い":s>=72?"高い":s>=58?"ふつう":"ゆっくり育つ";
+const ATXT={
+ he:{catch:"自然と引き寄せられる、ふたりです。",t:["{A}と{B}は、自然と引き寄せられる二人です。性格はちがうのに、一緒にいると不思議と落ち着きます。お互いの足りないところを、相手が持っています。","出会った瞬間から、どこか懐かしさを感じる組み合わせです。言葉にしなくても気持ちが伝わりやすく、長く続きやすい二人です。","役割を分けると強い二人です。片方が決めて、片方が形にする。ただ、仲が良すぎて甘くならないように。"],l:"あなたたちは、出会うべくして出会った二人です。"},
+ same:{catch:"同じ景色を見ている、似た者同士です。",t:["{A}と{B}は、似た者同士です。考え方や大切にしているものが近く、話が早い二人です。ただ、似ているからこそ、ぶつかると引きません。","友達のような気楽さがある二人です。一緒にいて疲れません。新しい刺激を二人で探すと、関係が深まります。","同じ方向を向いて走れる二人です。ただ、得意なことも苦手なことも似ているので、足りないところは三人目に頼りましょう。"],l:"あなたたちは、同じ景色を見ている二人です。"},
+ sei:{catch:"{X}が{Y}を育てる、支え合いのふたりです。",t:["{X}が{Y}を支え、育てる関係です。{X}がいることで、{Y}は力を出しやすくなります。{X}も、支えることで自分の良さに気づきます。","{X}が包み込み、{Y}が安心して甘えられる二人です。{X}ががんばりすぎないように、{Y}からの「ありがとう」を忘れずに。","{X}が土台を作り、{Y}が前に出る形がうまくいきます。{X}は裏方、{Y}は表に立つと、成果が大きくなります。"],l:"{X}がいるから、{Y}は前に進めるのです。"},
+ koku:{catch:"お互いを強くする、刺激し合うふたりです。",t:["{X}が{Y}を引っ張り、{Y}は{X}から刺激を受ける関係です。ぶつかることもありますが、そのぶん、お互いを成長させます。","ドキドキが続く二人です。{X}の強さに、{Y}が惹かれます。ただ、{X}が言いすぎると{Y}は黙ってしまうので、聞く時間を大事に。","{X}が決めて、{Y}が動く形になりやすい二人です。{X}が指示だけでなく理由も伝えると、{Y}の力が何倍にもなります。"],l:"ぶつかり合うたびに、二人は強くなっていきます。"}};
+function fill(s,A,B,r){const X=r.g==1?B:A,Y=r.g==1?A:B;return s.replace(/{A}/g,A).replace(/{B}/g,B).replace(/{X}/g,X).replace(/{Y}/g,Y)}
+
+// ===== 保存 =====
+const KEY="tengan_app_v1";
+let S=JSON.parse(localStorage.getItem(KEY)||"null")||{me:null,friends:[],card:{},book:{}};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+const nm=p=>p.nick+(p===S.me?"":"さん");
+
+// ===== 画面 =====
+let hist=[];
+function show(id,push=true){if(push){const cur=document.querySelector('.scr.on');if(cur)hist.push(cur.id)}
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');
+  document.body.classList.toggle('dark',id=='sLetter');
+  $('nav').classList.toggle('hide',["sStart","sRead","sLetter"].includes(id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav==id));
+  window.scrollTo(0,0);if(R[id])R[id]()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-nav],[data-back],[data-home]');if(!t)return;
+  if(t.dataset.back!==undefined){show(hist.pop()||"sHome",false);return}
+  if(t.dataset.home!==undefined){show("sHome");return}
+  const g=t.dataset.go||t.dataset.nav;if(g=="addAisho"){openAdd();return}if(g=="consult"){window.open(LINKS.kantei,"_blank");return}show(g)});
+document.querySelectorAll('[data-link]').forEach(a=>a.href=LINKS[a.dataset.link]);
+
+function dateSel(Y,M,D,btn,extra){const y=$(Y),m=$(M),d=$(D),b=$(btn);
+  y.innerHTML='<option value="">年</option>'+Array.from({length:2026-1930+1},(_,i)=>`<option>${2026-i}</option>`).join('');
+  m.innerHTML='<option value="">月</option>'+Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('');
+  const fd=()=>{const n=new Date(+y.value||2000,+m.value||1,0).getDate(),c=d.value;d.innerHTML='<option value="">日</option>'+Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');if(c&&+c<=n)d.value=c;ck()};
+  const ck=()=>{b.disabled=!(y.value&&m.value&&d.value&&(!extra||extra()))};y.onchange=fd;m.onchange=fd;d.onchange=ck;fd();return ck}
+const ckMy=dateSel('myY','myM','myD','myGo',()=>$('myNick').value.trim());$('myNick').oninput=ckMy;
+const ckF=dateSel('fY','fM','fD','fGo',()=>$('fNick').value.trim());$('fNick').oninput=ckF;
+document.querySelectorAll('.tags').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.tag');if(!b||g.id=="ynEx")return;g.querySelectorAll('.tag').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+
+// 招待で来た人
+const Q=new URLSearchParams(location.search);let INV=null;
+if(Q.get("from")&&Q.get("p")&&/^[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]$/.test(Q.get("p"))){INV={nick:Q.get("from").slice(0,10),dp:Q.get("p"),rel:"招待してくれた人",id:"inv"+hash(Q.get("from")+Q.get("p")),ps:null,inv:true}}
+
+// 読む→手紙
+let afterLetter=null;
+function readThen(txt,to,letter,next){$('readTxt').textContent=txt;show('sRead');
+  setTimeout(()=>{$('lTo').textContent=to;$('lText').innerHTML=letter.replace(/。(?=.)/g,"。<br>");$('lClosed').style.display='flex';$('lOpen').style.display='none';afterLetter=next;show('sLetter',false)},2400)}
+const env=$('env'),ringC=$('ringC');let t0=0,raf=0;
+function holdF(){const p=Math.min(1,(performance.now()-t0)/800);ringC.style.strokeDashoffset=226*(1-p);if(p>=1){$('lClosed').style.display='none';$('lOpen').style.display='block';return}raf=requestAnimationFrame(holdF)}
+env.addEventListener('pointerdown',e=>{e.preventDefault();t0=performance.now();raf=requestAnimationFrame(holdF)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>env.addEventListener(ev,()=>{cancelAnimationFrame(raf);if($('lOpen').style.display!='block')ringC.style.strokeDashoffset=226}));
+$('lNext').onclick=()=>afterLetter&&afterLetter();
+
+// 自分の登録
+$('myGo').onclick=()=>{S.me=person($('myNick').value.trim(),+$('myY').value,+$('myM').value,+$('myD').value);
+  S.book={start:Date.now(),open:false};if(INV&&!S.friends.some(f=>f.id==INV.id))S.friends.unshift(INV);save();
+  const T=TYPES[S.me.dp[0]],Y=YEAR[tsuhen(S.me.dp[0],"丁")];
+  readThen("あなたのことを読んでいます",S.me.nick+"さんへ",T[0]+"のような"+S.me.nick+"さんへ。"+Y[3],()=>{hist=[];if(INV){curA=INV;show('sAisho')}else show('sHome')})};
+
+// ホーム
+const R={};
+R.sHome=()=>{const t=new Date();$('hDate').textContent=(t.getMonth()+1)+"月"+t.getDate()+"日";$('hName').textContent=S.me.nick+"さんの今日";
+  const g=GUA[hash(S.me.dp+todayStr()+"home")%64];$('hToday').textContent=MSG[g.n-1];renderBanner()};
+let tmr=0;
+function renderBanner(){const b=$('pBanner');clearInterval(tmr);
+  if(S.book.open){b.innerHTML=`<div class="k">PREMIUM BOOK</div><div class="t">${S.me.nick}さんのプレミアムブック</div><button class="btn sm" data-go="sMe">読む</button>`;return}
+  const left=()=>{const ms=Math.max(0,S.book.start+864e5-Date.now()),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return ms?`解放期間：残り${h}時間${String(m).padStart(2,'0')}分${String(s).padStart(2,'0')}秒`:"いつでも、招待すれば開けます"};
+  b.innerHTML=`<div class="k">PREMIUM BOOK</div><div class="t">${S.me.nick}さんのプレミアムブックができました</div><div class="note" style="margin-top:0">友達を1人招待すると、ずっと読めます。<br>勝負の月ベスト3、気をつける月、あなたの影の面、向いている働き方。</div><div class="timer" id="tm">${left()}</div><button class="btn gold sm" id="bInv">友達に招待を送る</button>`;
+  $('bInv').onclick=invite;tmr=setInterval(()=>{const e=$('tm');if(e)e.textContent=left()},1000)}
+
+// 招待
+async function invite(){const u=location.origin+location.pathname+"?from="+encodeURIComponent(S.me.nick)+"&p="+encodeURIComponent(S.me.dp);
+  const text=`${S.me.nick}から陰陽天眼の招待が届きました。生年月日を入れると、ふたりの相性がわかります。`;
+  let ok=false;if(navigator.share){try{await navigator.share({text,url:u});ok=true}catch(e){}}
+  if(!ok){try{await navigator.clipboard.writeText(text+" "+u);ok=true;toast("招待のリンクをコピーしました")}catch(e){prompt("このリンクを友達に送ってください",u);ok=true}}
+  if(ok&&!S.book.open){S.book.open=true;save();toast("プレミアムブックが開きました");if($('sHome').classList.contains('on'))renderBanner()}}
+$('invBtn').onclick=invite;
+
+// 相手の登録→相性
+let curA=null;
+function openAdd(){$('fNick').value='';['fY','fM','fD'].forEach(i=>$(i).value='');ckF();show('sAdd')}
+$('fGo').onclick=()=>{const rel=document.querySelector('#fRel .tag.on').textContent;const p=person($('fNick').value.trim(),+$('fY').value,+$('fM').value,+$('fD').value,rel);
+  S.friends.unshift(p);save();curA=p;const a=aisho(S.me,p),X=ATXT[a.r.c];
+  readThen("ふたりの似ているところを、さがしています",S.me.nick+"さんへ",fill(X.l,S.me.nick+"さん",p.nick+"さん",a.r),()=>show('sAisho'))};
+let aTab=0;
+R.sAisho=()=>{const B=curA,a=aisho(S.me,B),X=ATXT[a.r.c],An=S.me.nick+"さん",Bn=B.nick+"さん";
+  $('aVs').innerHTML=`<div class="p"><span class="dot" style="background:#e2b04f"></span>${S.me.nick}<br><small>${TYPES[S.me.dp[0]][0]}</small></div><div>×</div><div class="p"><span class="dot" style="background:#1f3a73"></span>${B.nick}<br><small>${TYPES[B.dp[0]][0]}</small></div>`;
+  $('aCatch').textContent=fill(X.catch,An,Bn,a.r);
+  const draw=()=>{$('aScore').textContent=a.sc[aTab];$('aLabel').textContent=LBL(a.sc[aTab]);$('aBar').style.width=a.sc[aTab]+"%";
+    let t=fill(X.t[aTab],An,Bn,a.r);if(aTab==0){if(a.lh)t+="生まれた日の巡りも結び合っていて、一緒にいるほど絆が強くなります。";if(a.sh)t+="同じ目標に向かうと、驚くほど息が合います。";if(a.cg)t+="ただ、タイミングがずれやすい二人です。大事な話は、落ち着いた時にしましょう。";if(a.comp)t+=Bn+"は、"+An+"に足りないものを持っています。"}
+    $('aText').textContent=t;document.querySelectorAll('#aTabs button').forEach(b=>b.classList.toggle('on',+b.dataset.t==aTab))};
+  $('aTabs').onclick=e=>{const b=e.target.closest('button');if(b){aTab=+b.dataset.t;draw()}};aTab=0;draw();
+  const am=axes(S.me.ps),bm=B.ps?axes(B.ps):axes([B.dp,B.dp,B.dp]);radar($('aRadar'),[am,bm],["#e2b04f","#1f3a73"]);
+  $('aLeg').innerHTML=`<span style="color:#c9962f">●</span> ${S.me.nick}　<span style="color:#1f3a73">●</span> ${B.nick}`;
+  const top=(v)=>AX[v.indexOf(Math.max(...v))];const diff=am.map((v,i)=>Math.abs(v-bm[i]));const near=AX[diff.indexOf(Math.min(...diff))];
+  $('aRadarTxt').textContent=`${S.me.nick}は「${top(am)}」、${B.nick}は「${top(bm)}」がいちばん強い。ふたりの「${near}」は近い。`;
+  const g=GUA[hash(S.me.dp+B.dp+todayStr())%64];$('aToday').textContent=MSG[g.n-1]};
+function radar(svg,sets,cols){const W=300,H=270,cx=150,cy=135,r=95,n=8;let s="";
+  for(let k=1;k<=5;k++){s+=`<polygon points="${Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return(cx+Math.cos(a)*r*k/5)+","+(cy+Math.sin(a)*r*k/5)}).join(" ")}" fill="none" stroke="#eadfc7"/>`}
+  for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;s+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*r}" y2="${cy+Math.sin(a)*r}" stroke="#eadfc7"/><text x="${cx+Math.cos(a)*(r+20)}" y="${cy+Math.sin(a)*(r+18)+4}" font-size="11" text-anchor="middle" fill="#5a5f6c">${AX[i]}</text>`}
+  sets.forEach((v,j)=>{s+=`<polygon points="${v.map((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return(cx+Math.cos(a)*r*x/5)+","+(cy+Math.sin(a)*r*x/5)}).join(" ")}" fill="${cols[j]}" fill-opacity=".22" stroke="${cols[j]}" stroke-width="2"/>`});
+  svg.innerHTML=s}
+
+// 2027年のあなた
+let mTab=0;
+R.sMe=()=>{const me=S.me,T=TYPES[me.dp[0]],th=tsuhen(me.dp[0],"丁"),Y=YEAR[th],ms=months(me.dp),best=ms.reduce((a,b)=>b.s>a.s?b:a);
+  $('mName').textContent=me.nick+"さんは";$('mType').textContent=T[0];$('mSub').textContent=T[1]+"タイプ";
+  $('mGood').innerHTML=T[2].map(x=>`<li>${x}</li>`).join('');$('mCare').textContent="気をつけたいのは、"+T[3]+"ところ";
+  radar($('mRadar'),[axes(me.ps)],["#1f3a73"]);$('mKey').textContent=Y[0];
+  const st=n=>"★".repeat(n)+"☆".repeat(5-n);$('mStars').innerHTML=`<span>仕事</span><b>${st(Y[2][0])}</b><span>お金</span><b>${st(Y[2][1])}</b><span>人間関係</span><b>${st(Y[2][2])}</b>`;
+  const dr=()=>{$('mYear').textContent=Y[1][mTab];document.querySelectorAll('#mTabs button').forEach(b=>b.classList.toggle('on',+b.dataset.t==mTab))};
+  $('mTabs').onclick=e=>{const b=e.target.closest('button');if(b){mTab=+b.dataset.t;dr()}};mTab=0;dr();
+  $('mMonth').textContent=best.n;$('mMonthD').textContent=MDESC[best.t];
+  const top3=[...ms].sort((a,b)=>b.s-a.s).slice(0,3),worst=ms.reduce((a,b)=>b.s<a.s?b:a);
+  const di=G.indexOf(me.dp[0]),he=GANHE.find(p=>p.includes(me.dp[0])).replace(me.dp[0],""),sup=[...G].filter((g,i)=>(el(i)+1)%5==el(di)).map(g=>TYPES[g][0]);
+  const inner=`<h2>プレミアムブック</h2><div class="${S.book.open?'':'locked'}">
+   <p class="txt"><b>勝負の月ベスト3：</b>${top3.map(x=>x.n+"（"+MDESC[x.t]+"）").join("、")}</p>
+   <p class="txt"><b>気をつける月：</b>${worst.n}（${worst.cg?"足元が揺れやすい月":MDESC[worst.t]}）</p>
+   <p class="txt"><b>あなたの影の面：</b>${T[4]}</p>
+   <p class="txt"><b>向いている働き方：</b>${T[5]}</p>
+   <p class="txt"><b>相性のいいタイプ：</b>惹かれ合うのは「${TYPES[he][0]}」、支えてくれるのは「${sup.join("」「")}」</p></div>
+   ${S.book.open?'':'<button class="btn gold" id="bInv2">友達を1人招待して開く</button>'}`;
+  $('mBook').innerHTML=inner;if(!S.book.open)$('bInv2').onclick=async()=>{await invite();R.sMe()}};
+
+// シェア画像（句読点なし）
+let blob=null;
+$('mkImg').onclick=async()=>{try{await document.fonts.load('800 40px "Shippori Mincho"')}catch(e){}
+  const me=S.me,T=TYPES[me.dp[0]],Y=YEAR[tsuhen(me.dp[0],"丁")],best=months(me.dp).reduce((a,b)=>b.s>a.s?b:a);
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#0b1530");gr.addColorStop(.6,"#1c2f5c");gr.addColorStop(1,"#0b1530");c.fillStyle=gr;c.fillRect(0,0,W,H);
+  c.strokeStyle="rgba(240,198,116,.6)";c.lineWidth=3;c.strokeRect(40,40,W-80,H-80);const F=(w,s)=>`${w} ${s}px "Shippori Mincho", serif`;c.textAlign="center";
+  c.fillStyle="#e2b86a";c.font=F(700,36);c.fillText("陰陽天眼2027",W/2,150);
+  c.fillStyle="#f6efe0";c.font=F(500,42);c.fillText(me.nick+"さんのタイプは",W/2,280);
+  c.fillStyle="#f0c674";c.font=F(800,190);c.fillText(T[0],W/2,490);
+  c.fillStyle="#f6efe0";c.font=F(500,46);c.fillText(T[1],W/2,580);
+  c.fillStyle="rgba(240,198,116,.5)";c.fillRect(W/2-220,650,440,2);
+  c.fillStyle="#e2b86a";c.font=F(500,38);c.fillText("2027年は",W/2,750);
+  c.fillStyle="#f0c674";c.font=F(800,72);c.fillText(Y[0],W/2,850);
+  c.fillStyle="#f6efe0";c.font=F(500,44);c.fillText("いちばんの勝負の月　"+best.n,W/2,960);
+  c.fillStyle="rgba(240,198,116,.5)";c.fillRect(W/2-220,1030,440,2);
+  c.fillStyle="#b9b2a2";c.font=F(500,30);c.fillText("生年月日だけで無料診断",W/2,1150);
+  c.fillStyle="#f0c674";c.font=F(700,40);c.fillText("青龍孔一",W/2,1220);
+  $('shareImg').src=cv.toDataURL('image/png');$('shareImg').style.display='block';cv.toBlob(b=>{blob=b;$('saveImg').style.display='block'},'image/png')};
+$('saveImg').onclick=async()=>{const f=new File([blob],"onmyo-tengan.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click()}};
+$('xPost').onclick=()=>{const me=S.me,T=TYPES[me.dp[0]],Y=YEAR[tsuhen(me.dp[0],"丁")];const t=`陰陽天眼でみたら「${T[0]}」タイプ。2027年は${Y[0]}でした。 #陰陽天眼`;window.open("https://x.com/intent/post?text="+encodeURIComponent(t)+"&url="+encodeURIComponent(location.origin+location.pathname),"_blank")};
+
+// 今日のカード
+function lines(g){return TRI[g.l].concat(TRI[g.u])}
+function drawHex(cv,g,W){const c=cv.getContext('2d');c.clearRect(0,0,W,W);const L=lines(g),h=W/11,gap=W*.12;c.fillStyle="#f0c674";for(let i=0;i<6;i++){const yv=W-(i*1.8+1.4)*h;if(L[i])c.fillRect(W*.1,yv,W*.8,h);else{c.fillRect(W*.1,yv,W*.4-gap/2,h);c.fillRect(W*.5+gap/2,yv,W*.4-gap/2,h)}}}
+R.sCard=()=>{const k=todayStr(),done=S.card.day==k;$('card').classList.toggle('open',done);$('cRes').style.display=done?'block':'none';$('cHint').style.display=done?'none':'block';if(done)setCard(S.card.n)};
+function setCard(n){const g=GUA[n-1];drawHex($('hx'),g,200);$('cName').textContent=g.a;$('cYomi').textContent=g.y;$('cMsg').innerHTML=MSG[n-1].replace(/。(?=.)/g,"。<br>");$('cKaji').textContent="「"+g.k+"」";$('cSen').textContent=g.s.join(" ")}
+$('card').onclick=()=>{const k=todayStr();if(S.card.day==k)return;const th=document.querySelector('#cTheme .tag.on').textContent;const g=GUA[hash(S.me.dp+k+th)%64];S.card={day:k,n:g.n};save();setCard(g.n);$('card').classList.add('open');$('cHint').style.display='none';setTimeout(()=>$('cRes').style.display='block',700)};
+
+// YES or NO
+const YES=[1,2,8,11,13,14,15,16,17,19,24,25,32,35,37,40,42,45,46,48,49,50,53,55,57,58,61,63],WAIT=[3,5,9,20,26,39,52,60,62,64];
+$('ynEx').onclick=e=>{const b=e.target.closest('.tag');if(b)$('ynQ').value=b.textContent};
+$('ynGo').onclick=()=>{const q=$('ynQ').value.trim();if(!q){toast("聞きたいことを書いてください");return}
+  const g=GUA[hash(S.me.dp+todayStr()+q)%64],a=YES.includes(g.n)?"YES":WAIT.includes(g.n)?"待って":"NO";
+  $('ynAsk').textContent="「"+q+"」";$('ynA').textContent=a;$('ynA').style.fontSize=a=="待って"?"34px":"42px";
+  $('ynMsg').innerHTML=MSG[g.n-1].replace(/。(?=.)/g,"。<br>");$('ynRes').style.display='block';$('ynRes').scrollIntoView({behavior:'smooth'})};
+$('ynAgain').onclick=()=>{$('ynQ').value='';$('ynRes').style.display='none';window.scrollTo(0,0)};
+
+// グループ
+R.sGroup=()=>{const all=[S.me,...S.friends];$('gList').innerHTML=all.map((p,i)=>`<label class="chk"><input type="checkbox" value="${i}" ${i<4?'checked':''}>${p.nick}（${TYPES[p.dp[0]][0]}）</label>`).join('');
+  $('gNote').textContent=all.length<3?"友達を登録すると、グループでみられます":"";$('gRes').style.display='none'};
+$('gGo').onclick=()=>{const all=[S.me,...S.friends],sel=[...document.querySelectorAll('#gList input:checked')].map(x=>all[+x.value]);if(sel.length<3){toast("3人以上えらんでください");return}
+  const pairs=[];for(let i=0;i<sel.length;i++)for(let j=i+1;j<sel.length;j++)pairs.push({a:sel[i],b:sel[j],s:aisho(sel[i],sel[j]).sc[0]});pairs.sort((x,y)=>y.s-x.s);
+  const sum=sel.map(p=>pairs.filter(x=>x.a===p||x.b===p).reduce((s,x)=>s+x.s,0));const ax=sel.map(p=>p.ps?axes(p.ps):axes([p.dp,p.dp,p.dp]));
+  const pick=i=>sel[ax.map(v=>v[i]).indexOf(Math.max(...ax.map(v=>v[i])))].nick;
+  $('gRes').innerHTML=`<h2>相関図</h2><p class="txt"><b>まとめ役：</b>${sel[sum.indexOf(Math.max(...sum))].nick}<br><b>ムードメーカー：</b>${pick(1)}<br><b>アイデア役：</b>${pick(2)}<br><b>ブレーキ役：</b>${pick(5)}</p>
+   <p class="txt" style="margin-top:12px"><b>いちばん息が合うのは</b> ${pairs[0].a.nick} と ${pairs[0].b.nick}</p>
+   <div style="margin-top:10px">${pairs.map(x=>`<div class="pair"><span>${x.a.nick} × ${x.b.nick}</span><b>${x.s}</b></div>`).join('')}</div>
+   <a class="btn gold" target="_blank" href="${LINKS.kantei}">チームのことを青龍孔一に相談する</a>`;$('gRes').style.display='block';$('gRes').scrollIntoView({behavior:'smooth'})};
+
+// 友達
+R.sFriends=()=>{$('frList').innerHTML=S.friends.length?S.friends.map((f,i)=>`<div class="fr" data-i="${i}"><div class="av">${f.nick.slice(0,1)}</div><div><div class="nm">${f.nick}</div><div class="sb">${f.rel}・${TYPES[f.dp[0]][0]}タイプ</div></div><div class="go">相性 ›</div></div>`).join(''):'<p class="note">まだ登録がありません。招待を送るか、生年月日で登録してください。</p>';
+  $('frList').querySelectorAll('.fr').forEach(e=>e.onclick=()=>{curA=S.friends[+e.dataset.i];show('sAisho')})};
+// マイ
+R.sMy=()=>{const me=S.me;$('myInfo').innerHTML=`<div class="type" style="font-size:36px">${TYPES[me.dp[0]][0]}</div><div class="sub">${me.nick}さん・${me.y}年${me.m}月${me.d}日</div>`};
+$('resetBtn').onclick=()=>{if(confirm("登録した情報をすべて消しますか？")){localStorage.removeItem(KEY);location.href=location.pathname}};
+
+// 起動
+if(S.me){if(INV&&!S.friends.some(f=>f.id==INV.id)){S.friends.unshift(INV);save();curA=INV;show('sAisho',false)}else show('sHome',false)}
+else{if(INV){$('invBox').style.display='block';$('invBox').innerHTML=`<b>${INV.nick}さん</b>（${TYPES[INV.dp[0]][0]}タイプ）から招待が届きました。<br>生年月日を入れると、ふたりの相性がわかります。`}show('sStart',false)}
+</script>
+</body>
+</html>
