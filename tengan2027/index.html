@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陰陽天眼2027｜生年月日だけで見る、あなたの1年</title>
+<meta name="description" content="生年月日を入れるだけ。あなたのタイプ、2027年の流れ、勝負の月、今日の一卦がわかる無料診断。監修：青龍孔一">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1530;--navy2:#1c2f5c;--gold:#f0c674;--gold2:#e2b86a;--ink:#f6efe0;--dim:#b9b2a2;--line:rgba(240,198,116,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Shippori Mincho",serif;background:linear-gradient(180deg,var(--navy),var(--navy2) 60%,var(--navy));color:var(--ink);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:28px 18px 60px}
+.hero{text-align:center;padding:26px 0 10px}
+.logo{font-size:13px;letter-spacing:.5em;color:var(--gold2)}
+h1{font-size:34px;font-weight:800;color:var(--gold);letter-spacing:.12em;margin:10px 0 6px}
+.lead{font-size:15px;line-height:1.9;color:var(--ink)}
+.by{font-size:12px;color:var(--dim);margin-top:8px}
+.panel{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin-top:22px}
+.ttl{font-size:13px;color:var(--gold2);letter-spacing:.2em;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--dim);margin:12px 0 6px}
+.row{display:flex;gap:8px}
+select,input{font-family:inherit;font-size:16px;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:11px 10px;width:100%}
+select option{color:#111}
+.btn{display:block;width:100%;margin-top:18px;font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.2em;color:#1a1408;background:linear-gradient(180deg,var(--gold),var(--gold2));border:0;border-radius:12px;padding:15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
+.btn:disabled{opacity:.45}
+.note{font-size:11.5px;color:var(--dim);line-height:1.8;margin-top:10px}
+#loading{display:none;text-align:center;padding:60px 0}
+.ryu{font-size:54px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:1;transform:scale(1.05)}}
+#loading p{margin-top:16px;color:var(--gold2);letter-spacing:.15em}
+#result{display:none}
+.big{text-align:center}
+.big .sm{font-size:13px;color:var(--dim)}
+.big .type{font-size:52px;font-weight:800;color:var(--gold);letter-spacing:.2em;margin:6px 0}
+.big .sub{font-size:16px;color:var(--ink)}
+.txt{font-size:15px;line-height:1.95;margin-top:12px}
+.txt b{color:var(--gold)}
+.stars{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:14px;font-size:15px}
+.stars span:nth-child(even){color:var(--gold);letter-spacing:.15em}
+.months{display:flex;gap:10px;margin-top:14px}
+.mbox{flex:1;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px 6px}
+.mbox .k{font-size:12px;color:var(--dim)}
+.mbox .v{font-size:28px;font-weight:800;color:var(--gold);margin-top:4px}
+.mbox .d{font-size:12px;color:var(--ink);margin-top:4px;line-height:1.6}
+/* card */
+.stage{perspective:1000px;display:flex;justify-content:center;margin:16px 0 6px}
+.card{width:220px;height:330px;position:relative;transform-style:preserve-3d;transition:transform .9s;cursor:pointer}
+.card.open{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;border:2px solid var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.back{background:radial-gradient(circle at 50% 40%,#2a4381,#0b1530 70%);}
+.back .mon{width:120px;height:120px;border:2px solid var(--gold2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--gold)}
+.back .bt{margin-top:16px;font-size:12px;letter-spacing:.4em;color:var(--gold2)}
+.front{transform:rotateY(180deg);background:linear-gradient(180deg,#132350,#0b1530);padding:18px 14px}
+.front canvas{display:block}
+.front .gn{font-size:26px;font-weight:800;color:var(--gold);letter-spacing:.12em;margin-top:14px}
+.front .gy{font-size:11px;color:var(--dim);margin-top:4px}
+.hint{text-align:center;font-size:12px;color:var(--dim)}
+#cardText{display:none}
+.kaji{font-size:14px;line-height:1.9;color:var(--gold2);border-left:3px solid var(--gold2);padding-left:10px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-family:inherit;font-size:14px;color:var(--gold);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer}
+.chip.on{background:var(--gold2);color:#1a1408}
+#cta{display:none;margin-top:12px}
+#shareImg{width:100%;border-radius:10px;margin-top:12px;border:1px solid var(--line);display:none}
+.foot{text-align:center;font-size:11px;color:var(--dim);line-height:1.8;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo">ONMYO TENGAN</div>
+    <h1>陰陽天眼2027</h1>
+    <p class="lead">生年月日を入れるだけ。<br>あなたのタイプ、2027年の流れ、<br>勝負の月、今日の一卦がわかります。</p>
+    <p class="by">監修：青龍孔一（易・四柱推命）</p>
+  </div>
+
+  <div class="panel" id="form">
+    <div class="ttl">◆ 生年月日を入れる</div>
+    <label>ニックネーム（任意）</label>
+    <input id="nick" maxlength="10" placeholder="例：こういち">
+    <label>生年月日</label>
+    <div class="row">
+      <select id="yy"></select><select id="mm"></select><select id="dd"></select>
+    </div>
+    <button class="btn" id="go" disabled>無料で観る</button>
+    <p class="note">入れた情報は、このスマホ・パソコンの中だけで計算します。どこにも送りません。</p>
+  </div>
+
+  <div id="loading"><div class="ryu">🐉</div><p>あなたの命式を読んでいます</p></div>
+
+  <div id="result">
+    <div class="panel big">
+      <div class="sm" id="rName"></div>
+      <div class="type" id="rType"></div>
+      <div class="sub" id="rSub"></div>
+      <p class="txt" id="rDesc" style="text-align:left"></p>
+    </div>
+
+    <div class="panel">
+      <div class="ttl">◆ 2027年（丁未）のあなた</div>
+      <div class="big"><div class="sub" id="rYearKey" style="font-size:20px;color:var(--gold);font-weight:700"></div></div>
+      <p class="txt" id="rYear"></p>
+      <div class="stars" id="rStars"></div>
+      <div class="months">
+        <div class="mbox"><div class="k">勝負の月</div><div class="v" id="mGood"></div><div class="d" id="mGoodD"></div></div>
+        <div class="mbox"><div class="k">慎重にする月</div><div class="v" id="mBad"></div><div class="d" id="mBadD"></div></div>
+      </div>
+      <p class="note">月は暦の節目（毎月4日〜8日ごろ）で切り替わります。</p>
+    </div>
+
+    <div class="panel">
+      <div class="ttl">◆ 今日の一卦（1日1枚）</div>
+      <div class="stage"><div class="card" id="card">
+        <div class="face back"><div class="mon">易</div><div class="bt">TAP TO OPEN</div></div>
+        <div class="face front"><canvas id="hx" width="120" height="120"></canvas><div class="gn" id="gName"></div><div class="gy" id="gYomi"></div></div>
+      </div></div>
+      <div class="hint" id="cardHint">カードをタップしてめくる</div>
+      <div id="cardText">
+        <p class="kaji" id="gKaji"></p>
+        <p class="txt" id="gSen"></p>
+        <p class="note">言葉は『高島易断』（高島嘉右衛門）より。カードは1日1枚、明日また引けます。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ttl">◆ 結果をシェアする</div>
+      <button class="btn" id="mkImg">画像を作る</button>
+      <img id="shareImg" alt="診断結果の画像">
+      <button class="btn ghost" id="shareBtn" style="display:none">画像を保存・シェア</button>
+      <button class="btn ghost" id="xBtn">Xに投稿する</button>
+      <p class="note">Xに投稿するときは、保存した画像を添えると目に留まりやすくなります。</p>
+    </div>
+
+    <div class="panel">
+      <div class="ttl">◆ もっと深く観る</div>
+      <p class="txt">あなたに近いものを選んでください。</p>
+      <div class="chips" id="roles">
+        <button class="chip" data-r="ippan">会社員・その他</button>
+        <button class="chip" data-r="eigyo">営業職</button>
+        <button class="chip" data-r="keiei">経営者・個人事業主</button>
+      </div>
+      <div id="cta">
+        <p class="txt" id="ctaText"></p>
+        <a class="btn" id="ctaBtn" style="text-align:center;text-decoration:none">青龍孔一に相談する</a>
+      </div>
+    </div>
+
+    <button class="btn ghost" id="again" style="margin-top:22px">別の生年月日で観る</button>
+  </div>
+
+  <div class="foot">陰陽天眼　監修：青龍孔一<br>東洋の占術にもとづく参考情報です。結果を保証するものではありません。</div>
+</div>
+
+<script>
+// ===== 設定（連絡先が決まったらここに入れる）=====
+const LINKS={contact:"", site:""};
+
+const GUA=[{"n":1,"a":"乾為天","y":"けんいてん","u":"乾","l":"乾","k":"乾は、元（おお）いに亨（とお）る。貞（ただ）しきに利（よ）ろし。","s":["運気は盛大で、大いに事を為す時。ただし高ぶれば必ず悔いがある。","才ある者は時を見て進み、時ならざれば潜んで力を蓄えよ。","上に立つ者は公明正大、下の者は職分に勤勉であれ。"]},{"n":2,"a":"坤為地","y":"こんいち","u":"坤","l":"坤","k":"坤は元いに亨る。牝馬の貞に利ろし。君子往く攸（ところ）有り。先んずれば迷い、後るれば主を得て利ろし。西南には朋を得、東北には朋を喪う。貞に安んずれば吉。","s":["人に先立たず、後れて従えば主を得て吉。","和順して剛明な人に使われ、共同して利を得る。","急いで己の志を遂げようとすれば失う。"]},{"n":3,"a":"水雷屯","y":"すいらいちゅん","u":"坎","l":"震","k":"屯は元いに亨る、貞しきに利ろし。往く攸有るに用いること勿れ。侯を建つるに利ろし。","s":["危険の中で動く時。世運が開けるのを待ち、有為の才を蓄えよ。","性急に進むな。賢者を得て用いれば利。物価は安い。"]},{"n":4,"a":"山水蒙","y":"さんすいもう","u":"艮","l":"坎","k":"蒙は亨る。我より童蒙に求むるに匪（あら）ず、童蒙より我に求む。初筮は告ぐ。再三すれば瀆（けが）る、瀆るれば告げず。貞しきに利ろし。","s":["智や策略に迷い、方向が定まらない。初志を決して動かさず、信のおける智者（師）に従え。","心労・疑惑が多く、思慮が定まらない。整理しようとして障りがある。","手形の授受に注意。物価は今安く後に高い。"]},{"n":5,"a":"水天需","y":"すいてんじゅ","u":"坎","l":"乾","k":"需は孚（まこと）有り、光（おお）いに亨る。貞しくして吉。大川を渉るに利ろし。","s":["心力を沈重にして、第五爻の時が至るのを待て。","急進すれば人に迷惑を及ぼす。"]},{"n":6,"a":"天水訟","y":"てんすいしょう","u":"乾","l":"坎","k":"訟は孚有れども窒（ふさ）がる。惕（おそ）れて中すれば吉、終うれば凶。大人を見るに利ろし。大川を渉るに利ろしからず。","s":["諸事その始めを審らかにし、是非を明らかにせよ。","争いを好む者に注意。","軍事なら我が策略が齟齬する。持重して第五爻を待て。和するもよい。"]},{"n":7,"a":"地水師","y":"ちすいし","u":"坤","l":"坎","k":"師は貞し。丈人なれば吉にして咎无し。","s":["衆を率いる事、争い事が起こる。奸雄が事を起こす。","道をもって排除すれば志を遂げ、世に師範と仰がれる。","心身安からず、住居に苦労がある。争いがあり物価は下がる。"]},{"n":8,"a":"水地比","y":"すいちひ","u":"坎","l":"坤","k":"比は吉。原（たず）ね筮して元永貞なれば咎无し。寧（やす）からざるもの方（まさ）に来る。後るる夫は凶。","s":["大業を容易に遂げ得る。親しむべき人を選び、生涯その親しみを失うな。","高貴の人に頼めば成就する。願望は叶う。出行は親しみを得る。物価は安い。"]},{"n":9,"a":"風天小畜","y":"ふうてんしょうちく","u":"巽","l":"乾","k":"小畜は亨る。密雲あれど雨ふらず、我が西の郊（こう）よりす。","s":["思うに任せず鬱々とする。開運を待ち、成熟を期せ。","女子の威力が行われる。他家と争う。","小さな事は成る。"]},{"n":10,"a":"天沢履","y":"てんたくり","u":"乾","l":"兌","k":"虎の尾を履む。人を咥（か）まず。亨る。","s":["危うきを踏む時。へりくだって和をもって礼を守れ。","武人・剛強な長官に仕える。規則を守れ。"]},{"n":11,"a":"地天泰","y":"ちてんたい","u":"坤","l":"乾","k":"泰は小往き大来る。吉にして亨る。","s":["万事意のごとく成る。ただし泰が極まれば否となるのは天理、早く謀らねば及ばない。","上下の秩序が備わる。商家は繁昌、家族は和し身は安泰。善人の世が行われる時。"]},{"n":12,"a":"天地否","y":"てんちひ","u":"乾","l":"坤","k":"否は人に匪（あら）ず。君子の貞に利ろしからず。大往き小来る。","s":["君子の志が通らない時。運はよろしくない。閉塞。","陰が長じ小人が盛ん。正当な言論も通らず、生活は困窮する。","百事交通せず、志が塞がる。商家は売買の失あり。"]},{"n":13,"a":"天火同人","y":"てんかどうじん","u":"乾","l":"離","k":"人に同じくするに野に于（おい）てす。亨る。大川を渉るに利ろし。君子の貞に利ろし。","s":["天下の人と親しみ、公明正大で衆の助けを得て大志を遂げる。美名を世に遺す。","交際・愛情の事。智ある者と金ある者とが共同して利を得る。"]},{"n":14,"a":"火天大有","y":"かてんたいゆう","u":"離","l":"乾","k":"大有は元いに亨る。","s":["天運盛大で力がある。寛仁大度、高位の望みに帰する。","富豪が良い支配人を得て財産を保つ。ただし眼明の智がなければ宝があっても知らず、得る所がない。"]},{"n":15,"a":"地山謙","y":"ちざんけん","u":"坤","l":"艮","k":"謙は亨る。君子は終り有り。","s":["人は十歳以上で自活の計を、二十歳以上で一家の計を、三十以上で子の計を、四十以上で老後の計を立てるべし。","へりくだって人を敬すれば吉。己の力を立てなくても事は成就する。屈して後に伸びる。"]},{"n":16,"a":"雷地豫","y":"らいちよ","u":"震","l":"坤","k":"豫は侯を建て師を行るに利ろし。","s":["運気は盛ん。上位の人から引き立てがある。安居して危うきを思い、富貴にあって貧を忘れるな。","主人は弱いが良妻があって家事が治まる。大事を委任する。祭祀は吉。物価騰貴。"]},{"n":17,"a":"澤雷隨","y":"たくらいずい","u":"兌","l":"震","k":"隨は元（おお）いに亨（とお）る、貞しきに利（よろ）し、咎なし。","s":["他人の事業に加盟する時。一方より従えば事は成る。ただし正邪を弁えよ。","己の我を張らず、目上・時勢に従えば吉。","女子は嫁ぐ話がまとまりやすい。"]},{"n":18,"a":"山風蠱","y":"さんぷうこ","u":"艮","l":"巽","k":"蠱は元いに亨る。大川を渉るに利し。甲に先だつこと三日、甲に後るること三日。","s":["災害は外から来るのではなく内から起こる。蟻の穴から堤防が崩れる。","長女少男の色情で一家混乱。家政の破れを勉強して回復すべき時。","天下無事で奢侈に流れ、内に奸がある。破損修復。物品粗悪、取引に故障。寡婦の淫奔。"]},{"n":19,"a":"地澤臨","y":"ちたくりん","u":"坤","l":"兌","k":"臨は元いに亨る、貞しきに利し。八月に至りて凶あり。","s":["盛運、家道が興る。ただし八ヶ月に至って不和を懐く。","人に求められ、愛される。志願成就、親和。"]},{"n":20,"a":"風地觀","y":"ふうちかん","u":"巽","l":"坤","k":"観は盥（てあら）いて薦（すす）めず、孚（まこと）ありて顒若（ぎょうじゃく）たり。","s":["身を慎み志行を正しくし、信義をもって交われば、期せずして幸福が来る。","外見はよいが内実は空乏。賄賂が行われる。","物価は今後大いに高下がある。"]},{"n":21,"a":"火雷噬嗑","y":"からいぜいごう","u":"離","l":"震","k":"噬嗑は亨る。獄を用うるに利し。","s":["間に妨げる者がある。除けば通じる。","争い・訴訟。腹立ち。交易。","一人の強梗な者が上下を隔てる。物価騰貴。"]},{"n":22,"a":"山火賁","y":"さんかひ","u":"艮","l":"離","k":"賁は亨る。小しく往く攸（ところ）あるに利し。","s":["外見を飾る。体裁を整える。","内実を充たせ。虚飾は長続きしない。"]},{"n":23,"a":"山地剝","y":"さんちはく","u":"艮","l":"坤","k":"剥は往く攸あるに利しからず。","s":["下席の者が上を侵す。家財が散じる。小人が君子を害する。","進んでも事は成らない。志が高すぎて後悔が多い。","落山、往けば退く象。人と財を失う。"]},{"n":24,"a":"地雷復","y":"ちらいふく","u":"坤","l":"震","k":"復は亨る。出入疾（やまい）なく、朋来りて咎なし。その道を反復し、七日にして来り復る。往く攸あるに利し。","s":["運が向く時。ただし五陰中の一陽のみなので、大事を為すには順をもってせよ。七日（七ヶ月）で復る。","去った者が帰る、貸した金が戻る。善心に復る。","病気快復、故障なし。立身。"]},{"n":25,"a":"天雷无妄","y":"てんらいむぼう","u":"乾","l":"震","k":"无妄は元いに亨る、貞しきに利し。其れ正に匪（あら）ざれば眚（わざわい）あり。往く攸あるに利しからず。","s":["百事望みを達する所なく、恭順にして无妄の時の移るのを待て。","事を窮めようとすれば天災人禍が並び起こる。身が正しくても意外の災いがある。","自然に任せて取らないのがよい。期せずして来る吉凶がある。正直にして天に任せよ。利を求めれば利あらず。"]},{"n":26,"a":"山天大畜","y":"さんてんたいちく","u":"艮","l":"乾","k":"大畜は貞しきに利し。家食せずして吉。大川を渉るに利し。","s":["幾多の艱難を経て進退出身する。諸事大いに蓄える。止まって時を待つ。","大人に吉兆、天下に名をなす。家に居らず外に出て吉。","上九に至れば大いに通じる。"]},{"n":27,"a":"山雷頤","y":"さんらいい","u":"艮","l":"震","k":"頤は貞しくして吉。頤を観て、自ら口実を求む。","s":["言語・飲食に注意すべき時。","事はまだ調わない。言語を慎め。"]},{"n":28,"a":"澤風大過","y":"たくふうたいか","u":"兌","l":"巽","k":"大過は棟撓（たわ）む。往く攸あるに利し、亨る。","s":["人才は集まるが無事に苦労する。船頭多くして船山に上る。災いは少ない。","小金で大きな物品を買う約束をし、現金がなく難儀する。","盛りが極まって衰えようとする。戦うべからず。心は大きいが行いが定まらない。柔を用いれば無事、剛を用いれば大事。"]},{"n":29,"a":"坎爲水","y":"かんいすい","u":"坎","l":"坎","k":"習坎は孚（まこと）あり、維（こ）れ心亨る。行けば尚ばるることあり。","s":["非常の災難、苦労、盗難。","居所が定まらない。君臣和せず一家離散。困難に陥る。","誠を守り、焦らず時を待て。"]},{"n":30,"a":"離爲火","y":"りいか","u":"離","l":"離","k":"離は貞しきに利し、亨る。牝牛を畜（やしな）えば吉。","s":["物に附き麗く。素直に思え。","急性で、多く人を引く。女の顔色美しい。","目前の僅少の利。罪人を押し伏せる。"]},{"n":31,"a":"澤山咸","y":"たくざんかん","u":"兌","l":"艮","k":"咸は亨る、貞しきに利し、女を取るは吉。","s":["百事吉。相談事・縁談は調う。","男から女にへりくだって求めれば成る。信義をもって交われば感応がある。","他から求められる。神に祈れば応がある。人に推されて立身出世する。"]},{"n":32,"a":"雷風恒","y":"らいふうこう","u":"震","l":"巽","k":"恒は亨る、咎なし、貞しきに利し、往く攸あるに利し。","s":["常の業を守れ。他に望むと事は必ず滞る。","人に信用されて運が来る。要路の貴顕に依れば意外の幸福。","親交は長久。"]},{"n":33,"a":"天山遯","y":"てんざんとん","u":"乾","l":"艮","k":"遯は亨る、小しく貞しきに利し。","s":["老父（乾）が退隠し、少男（艮）が家事を執って家運が衰える兆し。","君子が退き小人が時めく。退けば身は全く道は亨る。執着すれば敗れる。","投機は損。"]},{"n":34,"a":"雷天大壯","y":"らいてんたいそう","u":"震","l":"乾","k":"大壮は貞しきに利し。","s":["長男が老父の上で血気が過ぎ、和気に乏しい。","正道を行えば吉。力任せは敗れる。"]},{"n":35,"a":"火地晉","y":"かちしん","u":"離","l":"坤","k":"晋は、康侯用て馬を錫うこと蕃庶（はんしょ）、昼日に三たび接す。","s":["運気盛ん。上位の人の寵愛を受ける。","華美にして栄える。出世・昇進。"]},{"n":36,"a":"地火明夷","y":"ちかめいい","u":"坤","l":"離","k":"明夷は艱（なや）みて貞しきに利し。","s":["智があっても用いられず、能があっても妨げられる。","火災・盗難の恐れ。意外の禍。才能を隠して守れ。","物価高し。"]},{"n":37,"a":"風火家人","y":"ふうかかじん","u":"巽","l":"離","k":"家人は女の貞に利し。","s":["一家和合、安心の時。家事を斉えよ。"]},{"n":38,"a":"火澤睽","y":"かたくけい","u":"離","l":"兌","k":"睽は小事に吉。","s":["大事は成らず小事は吉。人と意見が合わず、背き離れる。","家内に不和、親子兄弟・夫婦・嫁姑の反目。","柔和をもって相手の志を察すれば、背いた者も終に通ずる。疑念を去れ。"]},{"n":39,"a":"水山蹇","y":"すいざんけん","u":"坎","l":"艮","k":"蹇は西南に利しく、東北に利しからず。大人を見るに利し、貞しくして吉。","s":["艱難・故障、思うように運ばない。百事滞る。","身を反省して時を待てば自ずから解ける。大人（有力者）の助けを求めよ。","物価は高い。健康に注意。旅行は見合わせよ。"]},{"n":40,"a":"雷水解","y":"らいすいかい","u":"震","l":"坎","k":"解は西南に利し。往く所なければ、それ来り復りて吉。往く攸あれば、夙（はや）くして吉。","s":["苦労が解ける、難が去る。旅行・出産に吉。","利害を説き解けば事は解決する。罪ある者は赦しを得る。","喜びが来るが、油断すれば再び難。事は早く処理せよ。"]},{"n":41,"a":"山澤損","y":"さんたくそん","u":"艮","l":"兌","k":"損は孚あれば、元吉にして咎なし、貞にすべし、往く攸あるに利し。曷をか之れ用いん、二簋（にき）用て享（まつ）るべし。","s":["辛苦して功顕れず。志を屈しなければ吉兆あり。","短慮・深欲は凶。一時の怒りで身を害す。","先に損して後に益を得る。誠をもって出費すれば報いられる。"]},{"n":42,"a":"風雷益","y":"ふうらいえき","u":"巽","l":"震","k":"益は往く攸あるに利し、大川を渉るに利し。","s":["我が意に従って事が成る時。家業繁昌。","大事業に着手してよい。上位の恩恵を受ける。","ただし益の極（上九）で私欲に走れば撃たれる。"]},{"n":43,"a":"澤天夬","y":"たくてんかい","u":"兌","l":"乾","k":"夬は王庭に揚ぐ。孚ありて号（さけ）ぶ、厲うきことあり。邑より告ぐ、戎（じゅう）に即くに利しからず、往く攸あるに利し。","s":["夬は決（けっ）する。五陽が一陰を決し去る時。"]},{"n":44,"a":"天風姤","y":"てんぷうこう","u":"乾","l":"巽","k":"姤は女壮（さか）んなり。女を取るに用うるなかれ。","s":["我と相手の志が合わない。美女に惑わされる。思いがけない出会い。","物事の始めに注意。小さな禍根が後に大きくなる。","縁談は凶（女壮）。"]},{"n":45,"a":"澤地萃","y":"たくちすい","u":"兌","l":"坤","k":"萃は亨る。王、有廟に假（いた）る。大人を見るに利し、亨る、貞しきに利し。大牲を用うれば吉、往く攸あるに利し。","s":["人・物が集まる。富有繁華。","ただし宰相（九四）を経由して事を運ぶ順序を守れ。","神仏に祈れば通ずる。不慮の災いに備えよ。"]},{"n":46,"a":"地風升","y":"ちふうしょう","u":"坤","l":"巽","k":"升は元いに亨る。用て大人を見る、恤うるなかれ。南征して吉。","s":["順って進み立身出世する時。大徳に順えば昇進。","急がず小を積め。南方に吉。"]},{"n":47,"a":"澤水困","y":"たくすいこん","u":"兌","l":"坎","k":"困は亨る。貞なり、大人は吉にして咎なし。言うことあれども信ぜられず。","s":["運気困難、労苦極まる。志を磨いて時を待て。","言っても信じられない。口舌を慎め。","物価下落。金銭に窮する。"]},{"n":48,"a":"水風井","y":"すいふうせい","u":"坎","l":"巽","k":"井は、邑を改めて井を改めず。喪うことなく得ることなし。往来井井たり。汔（ほとん）ど至らんとして、また未だ井に繘（つるべなわ）せず、その瓶を羸（やぶ）る、凶。","s":["自分は変わらず人に用いられて功を為す。","才能あって用いられるのを待つ時。最後まで手を抜くな。"]},{"n":49,"a":"澤火革","y":"たくかかく","u":"兌","l":"離","k":"革は巳日（いじつ）にして乃ち孚あり。元いに亨りて貞しきに利し、悔い亡ぶ。","s":["古きを去り新しきに就く時。因循姑息はならない。","しかし時を得なければ失敗する。衆議を尽くして信を得てから改めよ。"]},{"n":50,"a":"火風鼎","y":"かふうてい","u":"離","l":"巽","k":"鼎は元いに吉にして亨る。","s":["必ず発達する。三足のように三者協力して成る。","新しい事を始め、地位が定まる。"]},{"n":51,"a":"震爲雷","y":"しんいらい","u":"震","l":"震","k":"震は亨る。震の来るとき虩虩（げきげき）たり、笑言啞啞（あくあく）たり。震は百里を驚かせども、匕鬯（ひちょう）を喪わず。","s":["男子が志を立てて勉強し名を揚げる時。新たに長ずる者。","声あって形なし＝始めあって終わりなき事に注意。百折不撓で勉めよ。","驚くことがあるが、恐れ慎めば後に笑う。"]},{"n":52,"a":"艮爲山","y":"ごんいさん","u":"艮","l":"艮","k":"その背に艮まりて、その身を獲ず。その庭に行きて、その人を見ず。咎なし。","s":["止まるべき時。事が塞がって進まない。安静にせよ。","二者が背き合い和しない。","物価は上がって動かない。"]},{"n":53,"a":"風山漸","y":"ふうざんぜん","u":"巽","l":"艮","k":"漸は女の帰（とつ）ぐに吉。貞しきに利し。","s":["運が来て立身出世する時。徐々に進む。","女子の縁談は吉。急ぐな。"]},{"n":54,"a":"雷澤歸妹","y":"らいたくきまい","u":"震","l":"兌","k":"帰妹は征けば凶、利しき攸なし。","s":["事が正しくなく害が起こる時、志願を急ぐな。","夫婦不和。悦びで動いて誤る。","百事終わりが悪い。"]},{"n":55,"a":"雷火豐","y":"らいかほう","u":"震","l":"離","k":"豊は亨る。王これに假る。憂うるなかれ、日中に宜し。","s":["盛運、労して利を得る。","ただし盛りは続かない、慮れ。自力を過信せず他の力を得よ。","表面は盛大でも内実が暗いことがある。"]},{"n":56,"a":"火山旅","y":"かざんりょ","u":"離","l":"艮","k":"旅は小しく亨る。旅は貞にして吉。","s":["官員・公使・領事の赴任。旅行。","人の愛敬薄く、身は止まっても心は止まらない。","出家・僧侶に関わる。傲慢は災いを招く。"]},{"n":57,"a":"巽爲風","y":"そんいふう","u":"巽","l":"巽","k":"巽は小しく亨る。往く攸あるに利し。大人を見るに利し。","s":["進退決せず迷う。優柔不断。","媚び・おだてる風俗に注意。","大人に従えば小しく亨る。"]},{"n":58,"a":"兌爲澤","y":"だいたく","u":"兌","l":"兌","k":"兌は亨る、貞しきに利し。","s":["和悦で交わる。言語・飲食・金銭の事。親和。","色情・口舌の争いに注意、是非を明らかにせよ。"]},{"n":59,"a":"風水渙","y":"ふうすいかん","u":"巽","l":"坎","k":"渙は亨る。王、有廟に假る。大川を渉るに利し、貞しきに利し。","s":["困難が解散する、春風が氷を解くように。","危険を過ぎて冥護を受ける。大いに解けて後に大いなる喜び。","ただし人心・財が散ずる恐れもある。神仏を敬え。"]},{"n":60,"a":"水澤節","y":"すいたくせつ","u":"坎","l":"兌","k":"節は亨る。苦節は貞にすべからず。","s":["節度・忍耐・倹約の時。度を失えば困窮。","止まるべき時。物価安い。","ただし節に過ぎて頑固になれば凶。"]},{"n":61,"a":"風澤中孚","y":"ふうたくちゅうふ","u":"巽","l":"兌","k":"中孚は豚魚にして吉。大川を渉るに利し、貞しきに利し。","s":["誠をもって交われば通ずる。","船に乗る・渡航に吉。悦んで人に従う。","虚名・口先だけでは通じない。"]},{"n":62,"a":"雷山小過","y":"らいざんしょうか","u":"震","l":"艮","k":"小過は亨る、貞しきに利し。小事に可なり、大事に可ならず。飛鳥これが音を遺す。上るに宜しからず、下るに宜し。大吉。","s":["傲慢なれば災い、謙遜なれば愛敬され幸福。","小事は可、大事は不可。高望みするな。"]},{"n":63,"a":"水火既濟","y":"すいかきせい","u":"坎","l":"離","k":"既済は亨ること小なり。貞しきに利し。初めは吉にして終わりは乱る。","s":["運気の始めは整っているが、後に乱れる。","陰陽相合して事成るが、先に合い後に離れる。","新規は控え、守りを固めよ。"]},{"n":64,"a":"火水未濟","y":"かすいびせい","u":"離","l":"坎","k":"未済は亨る。小狐汔（ほとん）ど済らんとして、その尾を濡らす。利しき攸なし。","s":["足らぬを助け合い協力する時。急ぐな、順次に事を行え。","軽率なら失敗。初めは決定しない、明日を待て。","物価は初め安い。"]}];
+const G="甲乙丙丁戊己庚辛壬癸",Z="子丑寅卯辰巳午未申酉戌亥";
+const TRI={"乾":[1,1,1],"兌":[1,1,0],"離":[1,0,1],"震":[1,0,0],"巽":[0,1,1],"坎":[0,1,0],"艮":[0,0,1],"坤":[0,0,0]};
+const TYPES={
+"甲":["大木","芯の強いリーダー","天に向かってまっすぐ伸びる大木。芯が強く、長い目で物事を見る、生まれながらの中心人物です。","曲がらないぶん、人とぶつかりやすい。時には枝を下に伸ばす柔らかさを。"],
+"乙":["草花","しなやかな粘り強さ","しなやかに伸びる草花。人に合わせる柔らかさと、踏まれても立ち上がるしぶとさがあります。","合わせすぎて、自分の本音を見失わないこと。"],
+"丙":["太陽","人を照らす主役","すべてを明るく照らす太陽。いるだけで場が明るくなり、自然と人が集まります。","熱が強すぎると、周りが疲れてしまうことも。"],
+"丁":["灯火","心を温める情熱","夜を照らす灯火。目の前の一人の心を温める、細やかな情熱の持ち主です。","気持ちの波で火が揺れやすい。風よけになる仲間を持つこと。"],
+"戊":["山","頼られる安定感","どっしりと動かない山。頼られる安定感と、人を受け止める包容力があります。","動くべき時に腰が重くなりがち。"],
+"己":["田畑","人を育てる力","作物を育てる田畑。人を育て、支え、実らせる力があります。","人の分まで抱え込んで、自分が疲れないこと。"],
+"庚":["鋼","筋を通す決断力","鍛えられた鋼の刀。決断が早く、曲がったことが嫌いで、筋を通します。","言葉が鋭く、人を傷つけやすい。鞘に収める時を知ること。"],
+"辛":["宝石","磨かれて光る感性","磨かれて光る宝石。美意識が高く、繊細な感性で本物を見抜きます。","傷つきやすく、プライドが高め。磨かれる場を自分で選ぶこと。"],
+"壬":["大海","器の大きな自由人","流れ続ける大海。器が大きく、自由な発想でどこまでも広がります。","流れに任せすぎると、まとまらない。岸（目標）を決めること。"],
+"癸":["雨露","静かに助ける知恵","大地をうるおす雨。目立たなくても、静かに人を助ける知恵と優しさがあります。","心配しすぎて動けなくならないこと。"]};
+const YEAR={
+"傷官":["才能が火を吹く年","言いたいこと、作りたいものを外に出すほど伸びる年です。企画・発信・新しい挑戦に向いています。ただし言いすぎて目上とぶつからないこと。",[4,3,3]],
+"食神":["楽しみながら実る年","好きなことが形になり、自然と人が集まる年です。楽しむほど運が回ります。のんびりしすぎには注意。",[4,4,5]],
+"劫財":["仲間と競い合う年","人とのつながりで道が開ける一方、お金の出入りが荒くなる年です。貸し借りや共同でお金を出す話は慎重に。",[3,2,4]],
+"比肩":["自分の足で立つ年","独立や、自分のやり方を貫くのに向いた年です。人に頼りすぎず、でも意地を張りすぎないこと。",[4,3,3]],
+"正印":["学びが支えになる年","目上の引き立てや、学び・資格が実る年です。急いで動くより、力を蓄えるほど後で大きく伸びます。",[3,3,4]],
+"偏印":["ひらめきが冴える年","新しい分野や、一人で深める研究に向いた年です。思いつきを途中で投げ出さないこと。",[3,2,3]],
+"正官":["認められる年","昇進・役職・信用が手に入りやすい年です。決まりを守り、誠実に動くほど評価が上がります。",[5,4,4]],
+"偏官":["試練が力になる年","プレッシャーは強いものの、乗り越えれば立場が一段上がる年です。無理をしすぎて体を壊さないこと。",[4,3,2]],
+"正財":["積み上げが実る年","こつこつ続けてきたことがお金になる年です。堅実に。大きな賭けは避けるほど伸びます。",[4,5,4]],
+"偏財":["お金が大きく動く年","人脈・商売・投資のチャンスが来る年です。出ていくお金も大きいので、見極めを大事に。",[4,4,4]]};
+const MONTHS=[["1月","辛丑"],["2月","壬寅"],["3月","癸卯"],["4月","甲辰"],["5月","乙巳"],["6月","丙午"],["7月","丁未"],["8月","戊申"],["9月","己酉"],["10月","庚戌"],["11月","辛亥"],["12月","壬子"]];
+const GOODW={"正財":2,"正官":2,"正印":2,"食神":2,"偏財":1,"比肩":0,"偏印":0,"傷官":-1,"劫財":-1,"偏官":-1};
+const CHONG=["子午","丑未","寅申","卯酉","辰戌","巳亥"],HE=["子丑","寅亥","卯戌","辰酉","巳申","午未"];
+const MDESC={"正財":"積み上げがお金になる","正官":"認められ、話がまとまる","正印":"助けと引き立てが来る","食神":"楽しく動けて実る","偏財":"大きなお金の話が来る","比肩":"自分の力で進む","偏印":"ひらめきが冴える","傷官":"言葉が強くなりやすい","劫財":"お金の出入りが荒い","偏官":"圧力が強まる"};
+
+function pair(a,b){return CHONG.some(p=>p==a+b||p==b+a)}
+function hePair(a,b){return HE.some(p=>p==a+b||p==b+a)}
+function el(i){return Math.floor(i/2)}
+function tsuhen(day,o){const d=G.indexOf(day),x=G.indexOf(o),de=el(d),xe=el(x),same=(d%2)==(x%2);
+  if(de==xe)return same?"比肩":"劫財";
+  if((de+1)%5==xe)return same?"食神":"傷官";
+  if((de+2)%5==xe)return same?"偏財":"正財";
+  if((xe+2)%5==de)return same?"偏官":"正官";
+  return same?"偏印":"正印";}
+function dayPillar(y,m,d){const t=Date.UTC(y,m-1,d),b=Date.UTC(2000,0,1);const n=((Math.round((t-b)/864e5)+54)%60+60)%60;return G[n%10]+Z[n%12];}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h}
+function today(){const t=new Date();return t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate()}
+
+// form
+const yy=document.getElementById('yy'),mm=document.getElementById('mm'),dd=document.getElementById('dd'),go=document.getElementById('go');
+yy.innerHTML='<option value="">年</option>'+Array.from({length:2026-1930+1},(_,i)=>2026-i).map(v=>`<option${v==1985?'':''}>${v}</option>`).join('');
+mm.innerHTML='<option value="">月</option>'+Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('');
+function fillD(){const y=+yy.value||2000,m=+mm.value||1,n=new Date(y,m,0).getDate(),cur=dd.value;dd.innerHTML='<option value="">日</option>'+Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');if(cur&&+cur<=n)dd.value=cur;chk()}
+function chk(){go.disabled=!(yy.value&&mm.value&&dd.value)}
+yy.onchange=fillD;mm.onchange=fillD;dd.onchange=chk;fillD();
+
+let R=null;
+go.onclick=()=>{document.getElementById('form').style.display='none';document.getElementById('loading').style.display='block';window.scrollTo(0,0);
+  setTimeout(()=>{run();document.getElementById('loading').style.display='none';document.getElementById('result').style.display='block';window.scrollTo(0,0)},1800)};
+document.getElementById('again').onclick=()=>{location.reload()};
+
+function run(){
+  const y=+yy.value,m=+mm.value,d=+dd.value,nick=document.getElementById('nick').value.trim();
+  const dp=dayPillar(y,m,d),ds=dp[0],db=dp[1],T=TYPES[ds];
+  const th=tsuhen(ds,"丁"),Y=YEAR[th];
+  let sc=MONTHS.map(([n,p])=>{const t=tsuhen(ds,p[0]);let s=GOODW[t];if(pair(db,p[1]))s-=2;if(hePair(db,p[1]))s+=1;return {n,t,s,cg:pair(db,p[1])}});
+  let good=sc.reduce((a,b)=>b.s>a.s?b:a),bad=sc.reduce((a,b)=>b.s<a.s?b:a);
+  const gi=GUA[hash(y+"-"+m+"-"+d+"|"+today())%64];
+  R={nick,type:T,th,Y,good,bad,gi,dp};
+  document.getElementById('rName').textContent=(nick?nick+"さん":"あなた")+"は（日柱 "+dp+"）";
+  document.getElementById('rType').textContent=T[0];
+  document.getElementById('rSub').textContent=T[1];
+  document.getElementById('rDesc').innerHTML=T[2]+"<br><b>気をつけること：</b>"+T[3];
+  document.getElementById('rYearKey').textContent=Y[0];
+  document.getElementById('rYear').textContent=Y[1];
+  const st=n=>"★".repeat(n)+"☆".repeat(5-n);
+  document.getElementById('rStars').innerHTML=`<span>仕事</span><span>${st(Y[2][0])}</span><span>お金</span><span>${st(Y[2][1])}</span><span>人間関係</span><span>${st(Y[2][2])}</span>`;
+  document.getElementById('mGood').textContent=good.n;document.getElementById('mGoodD').textContent=MDESC[good.t];
+  document.getElementById('mBad').textContent=bad.n;document.getElementById('mBadD').textContent=bad.cg?"足元が揺れやすい":MDESC[bad.t];
+  drawHex(document.getElementById('hx'),gi,120);
+  document.getElementById('gName').textContent=gi.a;document.getElementById('gYomi').textContent=gi.y;
+  document.getElementById('gKaji').textContent="「"+gi.k+"」";
+  document.getElementById('gSen').textContent=gi.s.join(" ");
+}
+function lines(g){return TRI[g.l].concat(TRI[g.u])} // bottom→top
+function drawHex(cv,g,W){const c=cv.getContext('2d');c.clearRect(0,0,W,W);const L=lines(g),h=W/11,gap=W*.12;c.fillStyle="#f0c674";
+  for(let i=0;i<6;i++){const yv=W-(i*1.8+1.4)*h;if(L[i])c.fillRect(W*.1,yv,W*.8,h);else{c.fillRect(W*.1,yv,W*.4-gap/2,h);c.fillRect(W*.5+gap/2,yv,W*.4-gap/2,h)}}}
+const card=document.getElementById('card');
+card.onclick=()=>{card.classList.add('open');document.getElementById('cardHint').style.display='none';setTimeout(()=>document.getElementById('cardText').style.display='block',700)};
+
+// roles
+const CTA={
+ ippan:"あなたの命式を10ページのレポートにまとめた「自己理解レポート」や、青龍孔一が易で直接観る鑑定があります。転職・人間関係・お金の迷いに。",
+ eigyo:"お客様の生年月日から、タイプと契約が決まりやすい日がわかる「営業版 陰陽天眼」があります。営業の軍師・青龍孔一が直接アドバイスもします。",
+ keiei:"経営者ご自身の運気の波と、社員・チームの相性まで観られる「法人版 陰陽天眼」と、経営の決断を易で観る顧問があります。"};
+document.querySelectorAll('#roles .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#roles .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.getElementById('cta').style.display='block';document.getElementById('ctaText').textContent=CTA[b.dataset.r];
+  const a=document.getElementById('ctaBtn');if(LINKS.contact){a.href=LINKS.contact;a.target="_blank";a.textContent="青龍孔一に相談する"}else{a.removeAttribute('href');a.textContent="受付は準備中です"}});
+
+// share image (句読点を使わない)
+async function makeImg(){
+  await document.fonts.load('800 40px "Shippori Mincho"');await document.fonts.load('500 20px "Shippori Mincho"');
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#0b1530");gr.addColorStop(.6,"#1c2f5c");gr.addColorStop(1,"#0b1530");c.fillStyle=gr;c.fillRect(0,0,W,H);
+  c.strokeStyle="rgba(240,198,116,.6)";c.lineWidth=3;c.strokeRect(40,40,W-80,H-80);
+  const F=(w,s)=>`${w} ${s}px "Shippori Mincho", serif`;c.textAlign="center";
+  c.fillStyle="#e2b86a";c.font=F(700,34);c.fillText("陰陽天眼2027",W/2,130);
+  c.fillStyle="#f6efe0";c.font=F(500,38);c.fillText((R.nick?R.nick+"さん":"あなた")+"のタイプは",W/2,230);
+  c.fillStyle="#f0c674";c.font=F(800,170);c.fillText(R.type[0],W/2,420);
+  c.fillStyle="#f6efe0";c.font=F(500,44);c.fillText(R.type[1],W/2,500);
+  c.fillStyle="rgba(240,198,116,.5)";c.fillRect(W/2-200,550,400,2);
+  c.fillStyle="#e2b86a";c.font=F(500,34);c.fillText("2027年は",W/2,630);
+  c.fillStyle="#f0c674";c.font=F(800,64);c.fillText(R.Y[0],W/2,710);
+  c.fillStyle="#f6efe0";c.font=F(500,40);c.fillText("勝負の月　"+R.good.n+"　　慎重な月　"+R.bad.n,W/2,810);
+  c.fillStyle="rgba(240,198,116,.5)";c.fillRect(W/2-200,860,400,2);
+  c.fillStyle="#e2b86a";c.font=F(500,34);c.fillText("今日の一卦",W/2,940);
+  const hc=document.createElement('canvas');hc.width=hc.height=150;drawHex(hc,R.gi,150);c.drawImage(hc,W/2-260,975);
+  c.textAlign="left";c.fillStyle="#f0c674";c.font=F(800,64);c.fillText(R.gi.a,W/2-80,1060);
+  c.fillStyle="#b9b2a2";c.font=F(500,30);c.fillText(R.gi.y,W/2-80,1105);
+  c.textAlign="center";c.fillStyle="#b9b2a2";c.font=F(500,28);c.fillText("生年月日だけで無料診断",W/2,1210);
+  c.fillStyle="#f0c674";c.font=F(700,38);c.fillText("青龍孔一",W/2,1270);
+  return cv;}
+let blob=null;
+document.getElementById('mkImg').onclick=async()=>{const cv=await makeImg();const img=document.getElementById('shareImg');img.src=cv.toDataURL('image/png');img.style.display='block';
+  cv.toBlob(b=>{blob=b;document.getElementById('shareBtn').style.display='block'},'image/png')};
+document.getElementById('shareBtn').onclick=async()=>{const f=new File([blob],"onmyo-tengan-2027.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText()})}catch(e){}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click()}};
+function shareText(){return `陰陽天眼2027で観たら「${R.type[0]}」タイプ。2027年は${R.Y[0]}、勝負の月は${R.good.n}でした。 #陰陽天眼2027`}
+document.getElementById('xBtn').onclick=()=>{const u=LINKS.site||location.href.split('#')[0];window.open("https://x.com/intent/post?text="+encodeURIComponent(shareText())+"&url="+encodeURIComponent(u),"_blank")};
+</script>
+</body>
+</html>
